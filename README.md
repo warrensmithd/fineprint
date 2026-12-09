@@ -15,7 +15,7 @@ Everything here is synthetic. Suppliers and products are invented; the reporting
 - [x] Benchmark runner (`bench/`)
 - [x] First real run, tidy text, Claude Sonnet 5.5, 3 runs: extraction 84 of 84 rows exact; gated 30 of 30; raw 24 of 30 (`bench/results-2026-12-09*.json`)
 - [ ] PDF-text run: `python bench/run.py --runs 3 --source pdf`
-- [ ] Browser demo
+- [x] Browser demo: [Fineprint on claude.ai](https://claude.ai/artifact/L5tyhRo7356fuZVRzdfcxf). `python web/build_artifact.py` bundles the package with Pyodide; `python web/dev_server.py` serves it locally with the mock
 
 ## Run
 

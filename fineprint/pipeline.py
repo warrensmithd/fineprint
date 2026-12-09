@@ -120,6 +120,8 @@ class Result:
                            "attempts": [{"rows": [vars(r) for r in a.rows], "violations": [vars(v) for v in a.violations]}
                                         for a in ex.attempts]},
             "attempts": [{"text": a.text, "violations": [vars(v) for v in a.violations]} for a in self.attempts],
+            "verdict": self.verdict.to_dict(),
+            "ungated_verdict": compute.judge(ex.attempts[0].rows).verdict,
         }
 
 
@@ -142,28 +144,39 @@ def _flow(text: str, ex: extract.Extraction, answer_sim: str | None):
 
 
 class _AnswerMock:
-    """Wraps any LLM: the mock extraction model can't explain, so explanation falls back to render_facts."""
+    """Wraps any LLM. The mock model can only copy tables, so its explanations come from render_facts."""
 
     def __init__(self, llm: LLM):
         self.llm = llm
 
     def complete(self, system: str, user: str) -> str:
-        if self.llm.name == "mock":
+        if self.llm.name == "mock" and "<facts>" in user:
             s, e = user.find("<facts>"), user.find("</facts>")
             return render_facts(json.loads(user[s + 7:e]))
         return self.llm.complete(system, user)
 
 
+def flow(text: str, *, extract_sim: str | None = None, answer_sim: str | None = None, stubborn: bool = False):
+    """The whole run as one generator: extraction, then explanation. Yields (system, user) for each model call."""
+    ex = yield from extract.flow(text, extract_sim, stubborn)
+    return (yield from _flow(text, ex, answer_sim))
+
+
 def run(text: str, llm: LLM | None = None, *, extract_sim: str | None = None, answer_sim: str | None = None,
         stubborn: bool = False) -> Result:
     llm = llm or get_llm()
-    ex = extract.run(text, llm, extract_sim, stubborn)
-    talk = _AnswerMock(llm)
-    flow = _flow(text, ex, answer_sim)
+    return extract.drive(flow(text, extract_sim=extract_sim, answer_sim=answer_sim, stubborn=stubborn),
+                         _AnswerMock(llm).complete)
+
+
+async def run_async(text: str, complete, *, extract_sim: str | None = None, answer_sim: str | None = None,
+                    stubborn: bool = False) -> Result:
+    """Same flow; `complete(system, user)` is awaited. Used by the in-browser demo."""
+    gen = flow(text, extract_sim=extract_sim, answer_sim=answer_sim, stubborn=stubborn)
     try:
-        req = next(flow)
+        req = next(gen)
         while True:
-            req = flow.send(talk.complete(*req))
+            req = gen.send(await complete(*req))
     except StopIteration as done:
         return done.value
 

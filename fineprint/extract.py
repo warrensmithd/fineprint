@@ -102,10 +102,11 @@ def simulate(kind: str, rows: list[Row]) -> list[Row]:
     return out
 
 
-def run(text: str, llm: LLM, simulate_kind: str | None = None, stubborn: bool = False) -> Extraction:
-    """`stubborn` repeats the simulated mistake in the repair too, to show the partial result."""
+def flow(text: str, simulate_kind: str | None = None, stubborn: bool = False):
+    """The extraction loop as a generator: yields (system, user) when it needs the model, receives its text.
+    One loop drives the sync CLI and the async browser demo. `stubborn` repeats a simulated mistake in the repair."""
     user = prompt(text)
-    raw = llm.complete(SYSTEM, user)
+    raw = yield SYSTEM, user
     rows = parse_rows(raw)
     if simulate_kind:
         rows = simulate(simulate_kind, rows)
@@ -117,7 +118,7 @@ def run(text: str, llm: LLM, simulate_kind: str | None = None, stubborn: bool = 
 
     feedback = "\n".join(f"- {v.detail}" for v in res.violations)
     retry = f"{user}\n\nYour last answer was rejected:\n{feedback}\nCopy the table again, fixing every point."
-    raw2 = llm.complete(SYSTEM, retry)
+    raw2 = yield SYSTEM, retry
     rows2 = parse_rows(raw2)
     if simulate_kind and stubborn:
         rows2 = simulate(simulate_kind, rows2)
@@ -129,5 +130,18 @@ def run(text: str, llm: LLM, simulate_kind: str | None = None, stubborn: bool = 
 
     bad = res2.bad_rows()
     good = [r for i, r in enumerate(rows2) if i not in bad]
-    unresolved = [v.detail for v in res2.violations]
-    return Extraction(good, unresolved, "partial", attempts)
+    return Extraction(good, [v.detail for v in res2.violations], "partial", attempts)
+
+
+def drive(gen, complete):
+    """Run a flow with a synchronous `complete(system, user)`."""
+    try:
+        req = next(gen)
+        while True:
+            req = gen.send(complete(*req))
+    except StopIteration as done:
+        return done.value
+
+
+def run(text: str, llm: LLM, simulate_kind: str | None = None, stubborn: bool = False) -> Extraction:
+    return drive(flow(text, simulate_kind, stubborn), llm.complete)

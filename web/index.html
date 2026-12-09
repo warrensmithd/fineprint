@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fineprint demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lab's quality desk: exact, calm, a little severe.
+   IDEA: the supplier's sheet on the left, the model's reading beside it, code's verdict stamped on top.
+   PICTURE: the composition table itself, then four hands it passes through.
+   COLOUR and TYPE: paper white, ink, a hazard red for refusals, IBM Plex.
+   LAYOUT: sheet picker, the editable section 3, then four steps side by side. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121416);--panel:light-dark(#fff,#1b1e22);--ink:light-dark(#16191d,#eceae4);--mute:light-dark(#5b616b,#a3a8b0);--line:light-dark(#dcdad3,#30343a);--soft:light-dark(#eeede8,#24282d);--above:#b3261e;--below:#1f7a4d;--cant:#a35c00;--fix:#b86a00;--block:#b3261e;--pick:light-dark(#16191d,#eceae4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+h1{font-size:38px;line-height:1.05;margin:0}
+h2{font-size:19px;margin:0 0 10px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+button,select,textarea,input{font:inherit;font-size:16px;color:var(--ink)}
+button,select{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;min-width:140px}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #2f5bd3;outline-offset:2px}
+.empty{color:var(--mute)}
+.err{color:var(--block)}.ok{color:var(--below)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.badge{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.badge.live{background:var(--below);color:#fff}
+.lede{color:var(--mute);margin:6px 0 18px;max-width:78ch}
+</style>
+<header><h1>Fineprint</h1><span class="badge" id="prov">loading</span></header>
+<p class="lede">A model reads the composition table of a supplier's safety data sheet. Code checks every value it copies, decides whether any listed substance is at or above its threshold, and checks the model's explanation before it goes out. <strong>The model may read the sheet. It may never change a number, drop a "&lt;", or guess a missing identity.</strong></p>
+
+<style>
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-bottom:16px}
+.sheets button{text-align:left;display:grid;gap:2px;padding:10px 12px;min-height:84px}
+.sheets button b{font-size:14px}.sheets button small{color:var(--mute);font-size:13px;line-height:1.35}
+.sheets button[aria-pressed=true]{border:2px solid var(--pick);padding:9px 11px}
+.sheets .id{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute)}
+</style>
+<div class="sheets" id="sheets" aria-label="Pick a sheet"></div>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+@media(max-width:900px){.work{grid-template-columns:1fr}}
+.sheetbox textarea{width:100%;min-height:260px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--soft);font:14px/1.55 "IBM Plex Mono",monospace;resize:vertical;white-space:pre;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.controls label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.controls select{width:100%}
+.check{display:flex!important;align-items:center;gap:8px;font-weight:400!important}
+.check input{width:20px;height:20px}
+.list{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.6}
+</style>
+<div class="work">
+  <section class="panel sheetbox">
+    <h2>Section 3, as the supplier printed it</h2>
+    <textarea id="sec3" spellcheck="false" aria-label="Section 3 of the sheet"></textarea>
+    <div class="row"><button id="reset" type="button">Reset to the original</button><span class="hint" id="edited"></span></div>
+    <p class="hint">Edit anything and press Run: drop a "&lt;", break a CAS digit, delete a row. Your edits stay in this page.</p>
+  </section>
+  <section class="panel">
+    <h2>Ask</h2>
+    <div class="controls">
+      <label>Sheet format<select id="source"><option value="text">Tidy text table</option><option value="pdf">Plain PDF text</option></select></label>
+      <label>Force a reading mistake<select id="xsim"></select></label>
+      <label>Force an answer mistake<select id="asim"></select></label>
+      <label class="check"><input type="checkbox" id="stubborn"> The model repeats its mistake</label>
+    </div>
+    <div class="row"><button class="go" id="run" type="button">Run</button><span class="hint" id="status"></span></div>
+    <div class="list" id="listed"></div>
+  </section>
+</div>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px;margin-top:16px}
+.step h2{display:flex;align-items:center;gap:10px}
+.step h2 span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;flex:none}
+.att{border-left:4px solid var(--below);padding:4px 0 4px 12px;margin:10px 0}
+.att.bad{border-color:var(--block)}
+.att p{margin:0 0 6px}
+.v{color:var(--block);font-size:14px;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td.num{white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.verdict{font-size:42px;font-weight:700;line-height:1;margin:4px 0 10px}
+.verdict.above{color:var(--above)}.verdict.below{color:var(--below)}.verdict.cant_tell{color:var(--cant)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+.chip.above{background:var(--above)}.chip.below{background:var(--below)}.chip.cant_tell{background:var(--cant)}.chip.not_listed{background:#8a8f98}
+.rr{border-bottom:1px solid var(--line);padding:8px 0}.rr:last-of-type{border-bottom:0}
+.rr .top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.rr .meta{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mute)}
+.rr p{margin:4px 0 0;font-size:14px}
+.warn{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 10px;margin:8px 0}
+.shipped{font-size:14px;border:1px dashed var(--block);border-radius:8px;padding:8px 10px;margin-top:10px}
+.gate{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px;color:#fff;margin-bottom:8px}
+.gate.model{background:var(--below)}.gate.repair{background:var(--fix)}.gate.facts,.gate.partial{background:var(--block)}
+.final{font-size:17px;line-height:1.55}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<div class="steps" id="steps">
+  <section class="panel step"><h2><span>1</span>The model reads it</h2><div id="s1" class="empty">Pick a sheet and press Run.</div></section>
+  <section class="panel step"><h2><span>2</span>Code decides</h2><div id="s2" class="empty">Code compares each row with the list.</div></section>
+  <section class="panel step"><h2><span>3</span>The model explains</h2><div id="s3" class="empty">Each draft is checked against code's facts.</div></section>
+  <section class="panel step"><h2><span>4</span>What goes out</h2><div id="s4" class="empty">Only an answer that passed, or code's own words.</div></section>
+</div>
+
+<p class="hint" style="margin-top:18px">Every supplier and product is fictional, and so is the reporting list. The substances and CAS numbers are real, so the check-digit math is real. Nothing here is regulatory advice. Code: <a href="https://github.com/warrensmithd/fineprint">github.com/warrensmithd/fineprint</a></p>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LEAD = {above: "Yes", below: "No", cant_tell: "Can't tell"};
+const STATUS = {above: "above", below: "below", cant_tell: "can't tell", not_listed: "not listed"};
+const KEY = "fineprint.edits";
+let cfg = null, current = null, original = "";
+let edits = {};
+try { edits = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { edits = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch (e) {} };
+
+async function call(name, body) {
+  if (window.FP) return window.FP.call(name, body);  // the claude.ai artifact runs fineprint/api.py in the browser
+  const r = await fetch(`/api/${name}`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error || `Request failed (${r.status})`);
+  return j;
+}
+const editKey = () => `${current}:${$("source").value}`;
+
+function drawSheets() {
+  $("sheets").innerHTML = cfg.sheets.map(s => `<button type="button" data-id="${esc(s.id)}" aria-pressed="${s.id === current}">
+    <span class="id">${esc(s.id)} · answer key: ${esc(LEAD[s.verdict])}</span><b>${esc(s.product)}</b><small>${esc(s.trap)}</small></button>`).join("");
+}
+async function pick(id) {
+  current = id; drawSheets();
+  const j = await call("sheet", {id, source: $("source").value});
+  original = j.section3;
+  $("sec3").value = edits[editKey()] ?? original;
+  markEdited();
+}
+function markEdited() { $("edited").textContent = $("sec3").value !== original ? "Edited" : ""; }
+
+function rowsTable(rows) {
+  if (!rows.length) return `<p class="empty">No rows.</p>`;
+  return `<table><thead><tr><th>Name</th><th>CAS</th><th>Concentration</th></tr></thead><tbody>${rows.map(r =>
+    `<tr><td>${esc(r.name)}</td><td class="num">${esc(r.cas)}</td><td class="num">${esc(r.concentration)}</td></tr>`).join("")}</tbody></table>`;
+}
+function renderExtraction(x) {
+  const label = {model: "Copied exactly, first time", repair: "Stopped once, then copied exactly", partial: "Still wrong after one repair: those rows are left undecided"}[x.source];
+  return `<span class="gate ${esc(x.source)}">${esc(label)}</span>` + x.attempts.map((a, i) =>
+    `<div class="att ${a.violations.length ? "bad" : ""}"><p><strong>Reading ${i + 1}</strong>${a.violations.length ? ", stopped by the extraction gate" : ", passed"}</p>
+     ${rowsTable(a.rows)}${a.violations.map(v => `<div class="v">${esc(v.detail)}</div>`).join("")}</div>`).join("");
+}
+function renderVerdict(r) {
+  const v = r.verdict;
+  let h = `<div class="verdict ${esc(v.verdict)}">${esc(LEAD[v.verdict])}</div>` + v.rows.map(x =>
+    `<div class="rr"><div class="top"><span><strong>${esc(x.name)}</strong> <span class="meta">${esc(x.cas)} · ${esc(x.concentration)}</span></span>
+     <span class="chip ${esc(x.status)}">${esc(STATUS[x.status])}</span></div><p>${esc(x.reason)}</p></div>`).join("");
+  h += (v.warnings || []).map(w => `<div class="warn">${esc(w)}</div>`).join("");
+  if (r.ungated_verdict !== v.verdict)
+    h += `<div class="shipped">Without the extraction gate, the first reading would have shipped <strong>${esc(LEAD[r.ungated_verdict])}</strong>.</div>`;
+  return h;
+}
+function renderAnswers(a) {
+  return a.map((t, i) => `<div class="att ${t.violations.length ? "bad" : ""}"><p><strong>Draft ${i + 1}</strong>${t.violations.length ? ", stopped" : ", passed"}</p>
+    <p>${esc(t.text)}</p>${t.violations.map(v => `<div class="v">${esc(v.detail)}</div>`).join("")}</div>`).join("");
+}
+
+$("sheets").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) pick(b.dataset.id).catch(showErr); });
+$("source").addEventListener("change", () => pick(current).catch(showErr));
+$("sec3").addEventListener("input", () => {
+  if ($("sec3").value === original) delete edits[editKey()]; else edits[editKey()] = $("sec3").value;
+  save(); markEdited();
+});
+$("reset").addEventListener("click", () => { delete edits[editKey()]; save(); $("sec3").value = original; markEdited(); });
+function showErr(e) { $("s1").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+
+$("run").addEventListener("click", async () => {
+  $("run").disabled = true; $("status").textContent = "Reading the sheet…";
+  ["s2", "s3", "s4"].forEach(id => $(id).innerHTML = `<p class="empty">Waiting…</p>`);
+  const t0 = performance.now();
+  try {
+    const r = await call("run", {id: current, source: $("source").value, section3: $("sec3").value !== original ? $("sec3").value : null,
+      extract_sim: $("xsim").value || null, answer_sim: $("asim").value || null, stubborn: $("stubborn").checked});
+    $("s1").innerHTML = renderExtraction(r.extraction);
+    $("s2").innerHTML = renderVerdict(r);
+    $("s3").innerHTML = renderAnswers(r.attempts);
+    const label = {model: "Passed first time", repair: "Repaired once", facts: "Model failed twice: code's facts sent instead"}[r.source];
+    $("s4").innerHTML = `<span class="gate ${esc(r.source)}">${esc(label)}</span><p class="final">${esc(r.answer)}</p>`;
+    $("status").textContent = `${((performance.now() - t0) / 1000).toFixed(1)} s${r.provider === "mock" ? ", offline mock" : ""}`;
+    if (r.provider === "mock" && window.FP) { $("prov").textContent = "Offline mock"; $("prov").classList.remove("live"); }
+  } catch (e) { showErr(e); $("status").textContent = ""; }
+  $("run").disabled = false;
+});
+
+(async () => {
+  try {
+    cfg = await call("config", {});
+    const live = cfg.provider !== "mock";
+    $("prov").textContent = live ? (cfg.provider_label || "Live model") : "Offline mock"; $("prov").classList.toggle("live", live);
+    $("xsim").innerHTML = `<option value="">None: let it read</option>` + Object.entries(cfg.extract_simulations).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+    $("asim").innerHTML = `<option value="">None: let it explain</option>` + Object.entries(cfg.answer_simulations).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+    $("listed").innerHTML = `<strong>${esc(cfg.list)}:</strong> ` + cfg.listed.map(s => `${esc(s.name)} <span class="mono">${esc(s.cas)}</span> at ${esc(s.threshold_pct)}%`).join("; ");
+    await pick("FP-02");
+  } catch (e) { showErr(e); $("prov").textContent = "Not loaded"; }
+})();
+}
+</script>
+</body>
+</html>
