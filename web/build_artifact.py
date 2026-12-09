@@ -89,6 +89,7 @@ async function complete(system, user) {
 }
 const unwrap = s => { const j = JSON.parse(s); if (!j.ok) throw new Error(j.error); return j.data; };
 window.FP = {
+  ready,
   async call(name, body) {
     const py = await ready;
     if (name === "run") return unwrap(await py.globals.get("handle_run")(JSON.stringify(body), complete));
@@ -119,7 +120,12 @@ def build() -> Path:
                         "model is Claude on your account. The first visit loads about 10 MB.")
     marker = "<script>\n{\nconst $ ="
     assert marker in page, "demo page changed: update the build marker"
-    page = page.replace(marker, f'<script type="application/json" id="fp-src">{blob}</script>\n{shim}{marker}', 1)
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from fineprint import api
+    boot = json.dumps({"config": api.config("claude"), "sheet": api.get_sheet({"id": "FP-02"})}).replace("<", "\\u003c")
+    page = page.replace(marker, f'<script type="application/json" id="fp-src">{blob}</script>\n'
+                                f'<script type="application/json" id="fp-boot">{boot}</script>\n{shim}{marker}', 1)
     out = ROOT / "web" / "dist" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)

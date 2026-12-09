@@ -190,7 +190,7 @@ $("sec3").addEventListener("input", () => {
   save(); markEdited();
 });
 $("reset").addEventListener("click", () => { delete edits[editKey()]; save(); $("sec3").value = original; markEdited(); });
-function showErr(e) { $("s1").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+function showErr(e) { $("s1").innerHTML = `<p class="err">${esc(e.message)}</p>`; $("status").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 
 $("run").addEventListener("click", async () => {
   $("run").disabled = true; $("status").textContent = "Reading the sheet…";
@@ -206,20 +206,37 @@ $("run").addEventListener("click", async () => {
     $("s4").innerHTML = `<span class="gate ${esc(r.source)}">${esc(label)}</span><p class="final">${esc(r.answer)}</p>`;
     $("status").textContent = `${((performance.now() - t0) / 1000).toFixed(1)} s${r.provider === "mock" ? ", offline mock" : ""}`;
     if (r.provider === "mock" && window.FP) { $("prov").textContent = "Offline mock"; $("prov").classList.remove("live"); }
-  } catch (e) { showErr(e); $("status").textContent = ""; }
+  } catch (e) { showErr(e); }
   $("run").disabled = false;
 });
 
+function setup(c) {
+  cfg = c;
+  const live = cfg.provider !== "mock";
+  $("prov").textContent = live ? (cfg.provider_label || "Live model") : "Offline mock"; $("prov").classList.toggle("live", live);
+  $("xsim").innerHTML = `<option value="">None: let it read</option>` + Object.entries(cfg.extract_simulations).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+  $("asim").innerHTML = `<option value="">None: let it explain</option>` + Object.entries(cfg.answer_simulations).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+  $("listed").innerHTML = `<strong>${esc(cfg.list)}:</strong> ` + cfg.listed.map(s => `${esc(s.name)} <span class="mono">${esc(s.cas)}</span> at ${esc(s.threshold_pct)}%`).join("; ");
+}
 (async () => {
   try {
-    cfg = await call("config", {});
-    const live = cfg.provider !== "mock";
-    $("prov").textContent = live ? (cfg.provider_label || "Live model") : "Offline mock"; $("prov").classList.toggle("live", live);
-    $("xsim").innerHTML = `<option value="">None: let it read</option>` + Object.entries(cfg.extract_simulations).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
-    $("asim").innerHTML = `<option value="">None: let it explain</option>` + Object.entries(cfg.answer_simulations).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
-    $("listed").innerHTML = `<strong>${esc(cfg.list)}:</strong> ` + cfg.listed.map(s => `${esc(s.name)} <span class="mono">${esc(s.cas)}</span> at ${esc(s.threshold_pct)}%`).join("; ");
+    // The artifact build embeds the sheet list and the first sheet, so the page is usable before Python loads.
+    const boot = document.getElementById("fp-boot");
+    if (boot) {
+      const b = JSON.parse(boot.textContent);
+      setup({...b.config, provider: window.claude && claude.use ? "claude" : "mock", provider_label: "Claude, on your account"});
+      current = b.sheet.id; original = b.sheet.section3; drawSheets();
+      $("sec3").value = edits[editKey()] ?? original; markEdited();
+      if (window.FP && window.FP.ready) {
+        $("status").textContent = "Loading Python, about 10 MB on the first visit. Run works once it's ready.";
+        window.FP.ready.then(() => { $("status").textContent = "Ready. Press Run."; },
+                             e => { $("status").innerHTML = `<span class="err">Python didn't load: ${esc(e.message || e)}</span>`; });
+      }
+      return;
+    }
+    setup(await call("config", {}));
     await pick("FP-02");
-  } catch (e) { showErr(e); $("prov").textContent = "Not loaded"; }
+  } catch (e) { showErr(e); $("status").innerHTML = `<span class="err">${esc(e.message)}</span>`; $("prov").textContent = "Not loaded"; }
 })();
 }
 </script>
