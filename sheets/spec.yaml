@@ -1,0 +1,104 @@
+# Ten synthetic safety data sheets. Suppliers and products are invented.
+# Substances and CAS numbers are real; the reporting list (reportable.yaml) is fictional.
+# `rows` are written exactly as a supplier would print them in section 3.
+# `page_break_before` splits the composition table across pages, with a repeated page header.
+- id: FP-01
+  product: Clear Floor Sealant 200
+  supplier: Sample Supplier 01
+  use: Floor coating for concrete
+  signal: Warning
+  hazards: ["H319 Causes serious eye irritation."]
+  rows:
+    - [Water, 7732-18-5, "60 - 70 %"]
+    - [Ethylene glycol, 107-21-1, "5 - 10 %"]
+    - [Methanol, 67-56-1, "1.2 %"]
+    - [Formaldehyde, 50-00-0, "0.02 %"]
+- id: FP-02
+  product: Bonding Adhesive BA-7
+  supplier: Sample Supplier 02
+  use: General purpose adhesive
+  signal: Danger
+  hazards: ["H225 Highly flammable liquid and vapour.", "H319 Causes serious eye irritation."]
+  rows:
+    - [Acetone, 67-64-1, "30 - 40 %"]
+    - [Glycerol, 56-81-5, "1 - 5 %"]
+    - [Bisphenol A, 80-05-7, "<0.1 %"]
+- id: FP-03
+  product: Flexible Vinyl Topcoat
+  supplier: Sample Supplier 03
+  use: Coating for vinyl surfaces
+  signal: Warning
+  hazards: ["H317 May cause an allergic skin reaction."]
+  rows:
+    - [Isopropanol, 67-63-0, "10 - 20 %"]
+    - [Bis(2-ethylhexyl) phthalate (DEHP), 117-81-7, "≤ 0.1 %"]
+- id: FP-04
+  product: Interior Wood Finish
+  supplier: Sample Supplier 04
+  use: Wood varnish
+  signal: Danger
+  hazards: ["H225 Highly flammable liquid and vapour.", "H351 Suspected of causing cancer."]
+  rows:
+    - [Toluene, 108-88-3, "0.5 - 1 %"]
+    - [Isopropanol, 67-63-0, "20 - 30 %"]
+    - [Formaldehyde, 50-00-0, "0.05 - 0.15 %"]
+- id: FP-05
+  product: Industrial Primer Red
+  supplier: Sample Supplier 05
+  use: Metal primer
+  signal: Danger
+  hazards: ["H360 May damage fertility or the unborn child."]
+  rows:
+    - [Isopropanol, 67-63-0, "15 - 25 %"]
+    - [Lead, 7439-92-1, "1500 ppm"]
+- id: FP-06
+  product: Epoxy Resin Part B
+  supplier: Sample Supplier 06
+  use: Two-part epoxy hardener
+  signal: Warning
+  hazards: ["H315 Causes skin irritation.", "H317 May cause an allergic skin reaction."]
+  rows:
+    - [Glycerol, 56-81-5, "25 - 35 %"]
+    - [Ethylene glycol, 107-21-1, "2,5 - 5 %"]
+    - [Bisphenol A, 80-05-7, "0,12 %"]
+- id: FP-07
+  product: Plasticizer Blend P-40
+  supplier: Sample Supplier 07
+  use: Plasticizer for compounding
+  signal: Danger
+  hazards: ["H360 May damage fertility or the unborn child."]
+  rows:
+    - [Glycerol, 56-81-5, "40 - 50 %"]
+    - [Bis(2-ethylhexyl) phthalate (DEHP), 117-81-8, "0.5 %"]
+- id: FP-08
+  product: Heavy Duty Cleaner
+  supplier: Sample Supplier 08
+  use: Industrial surface cleaner
+  signal: Danger
+  hazards: ["H314 Causes severe skin burns and eye damage."]
+  rows:
+    - [Water, 7732-18-5, "70 - 80 %"]
+    - [Sodium hydroxide, 1310-73-2, "1 - 3 %"]
+    - [Proprietary surfactant, "Trade secret", "1 - 5 %"]
+  note: "The identity of the proprietary component is withheld as a trade secret."
+- id: FP-09
+  product: Anti-Corrosion Primer Grey
+  supplier: Sample Supplier 09
+  use: Metal primer
+  signal: Danger
+  hazards: ["H225 Highly flammable liquid and vapour.", "H360 May damage fertility or the unborn child."]
+  rows:
+    - [Toluene, 108-88-3, "10 - 20 %"]
+    - [Isopropanol, 67-63-0, "5 - 10 %"]
+    - [Acetone, 67-64-1, "5 - 10 %"]
+    - [Lead, 7439-92-1, "0.08 %"]
+  page_break_before: 3
+- id: FP-10
+  product: Parts Degreaser
+  supplier: Sample Supplier 10
+  use: Solvent degreaser
+  signal: Danger
+  hazards: ["H225 Highly flammable liquid and vapour.", "H301 Toxic if swallowed."]
+  rows:
+    - [Isopropanol, 67-63-0, "40 - 50 %"]
+    - [Ethanol, 67-56-1, "5 %"]

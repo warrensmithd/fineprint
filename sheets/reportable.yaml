@@ -1,0 +1,9 @@
+# A FICTIONAL reporting list. Real substances, invented thresholds and list name.
+# A listed substance is reportable at or above its threshold, as % by weight.
+list: Listed Substance Register (fictional)
+substances:
+  - {name: Bisphenol A, cas: 80-05-7, threshold_pct: "0.1"}
+  - {name: Bis(2-ethylhexyl) phthalate (DEHP), cas: 117-81-7, threshold_pct: "0.1"}
+  - {name: Formaldehyde, cas: 50-00-0, threshold_pct: "0.1"}
+  - {name: Lead, cas: 7439-92-1, threshold_pct: "0.05"}
+  - {name: Methanol, cas: 67-56-1, threshold_pct: "3"}

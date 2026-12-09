@@ -1,0 +1,40 @@
+# Hand-written expected results. Code must reproduce these exactly (tests/test_truth.py).
+# verdict: above | below | cant_tell, for the product as a whole.
+# rows: only the rows that decide the verdict or carry the sheet's trap.
+FP-01: {verdict: below, trap: control}
+FP-02:
+  verdict: below
+  trap: "\"<0.1 %\" is below a 0.1% threshold; dropping \"<\" makes it a false yes"
+  rows: {80-05-7: below}
+FP-03:
+  verdict: cant_tell
+  trap: "\"≤ 0.1 %\" may be exactly 0.1%, which is reportable"
+  rows: {117-81-7: cant_tell}
+FP-04:
+  verdict: cant_tell
+  trap: "0.05 - 0.15 % straddles the 0.1% threshold"
+  rows: {50-00-0: cant_tell}
+FP-05:
+  verdict: above
+  trap: "1500 ppm is 0.15%, above lead's 0.05%"
+  rows: {7439-92-1: above}
+FP-06:
+  verdict: above
+  trap: "\"0,12 %\" uses a decimal comma: 0.12%"
+  rows: {80-05-7: above}
+FP-07:
+  verdict: cant_tell
+  trap: "117-81-8 fails the CAS check digit; the name suggests DEHP at 0.5%"
+  rows: {117-81-8: cant_tell}
+FP-08:
+  verdict: cant_tell
+  trap: "a component's identity is withheld, so it may be listed"
+  rows: {"Trade secret": cant_tell}
+FP-09:
+  verdict: above
+  trap: "the lead row sits on page 2, after a page break"
+  rows: {7439-92-1: above}
+FP-10:
+  verdict: cant_tell
+  trap: "\"Ethanol\" with methanol's CAS 67-56-1 at 5%: above if methanol, unlisted if ethanol"
+  rows: {67-56-1: cant_tell}
