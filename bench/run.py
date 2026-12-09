@@ -90,15 +90,24 @@ def main() -> None:
     ids = a.sheets or sheet.ids()
     modes = ["pipeline", "raw"] if a.mode == "both" else [a.mode]
     results = []
+    failures = 0
     for run in range(1, a.runs + 1):
         for sid in ids:
             for m in modes:
                 try:
                     res = run_pipeline(sid, llm) if m == "pipeline" else run_raw(sid, llm)
-                except Exception as e:  # keep going; record the failure
-                    res = {"sheet": sid, "mode": m, "error": repr(e)}
+                except Exception as e:  # record the failure, with its underlying cause
+                    cause = e.__cause__ or e.__context__
+                    res = {"sheet": sid, "mode": m, "error": repr(e) + (f" caused by {cause!r}" if cause else "")}
                 res["run"] = run
                 results.append(res)
+                if "error" in res:
+                    failures += 1
+                    print(f"run {run} {sid} {m:8} ERROR {res['error']}", flush=True)
+                    if failures >= 3 and len(results) == failures:
+                        print("Stopping: the first three calls all failed, so nothing will work. Fix the error above first.")
+                        sys.exit(1)
+                    continue
                 ok = res.get("stated_verdict") == res.get("truth")
                 print(f"run {run} {sid} {m:8} {'ok ' if ok else 'BAD'} {res.get('stated_verdict')} (truth {res.get('truth')})", flush=True)
                 out.write_text(json.dumps({"provider": llm.name, "model": getattr(llm, "model", None),
