@@ -22,9 +22,9 @@ def main(path: str) -> None:
     for r in data["results"]:
         if "error" in r:
             continue
-        text = sheet.load(r["sheet"])
+        text = sheet.load(r["sheet"], source=data.get("source", "text"))
         if r["mode"] == "raw":
-            p = pipeline.packet_for(text, compute.judge(sheet.reference_rows(text)))
+            p = pipeline.packet_for(text, compute.judge(sheet.reference_rows(sheet.load(r["sheet"]))))
             new = [vars(v) for v in agate.check(r["answer"], p).violations]
             changed["raw blocked before"] += bool(r["violations"])
             changed["raw blocked now"] += bool(new)

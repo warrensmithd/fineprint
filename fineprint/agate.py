@@ -17,7 +17,11 @@ from decimal import Decimal, InvalidOperation
 
 from .cas import find_all
 
-QTY = re.compile(r"(\d+(?:[.,]\d+)?)\s*(%|ppm|percent|per cent|mg/kg)", re.I)
+QTY = re.compile(r"(\d{1,3}(?:,\d{3})+(?![\d,])|\d+(?:[.,]\d+)?)\s*(%|ppm|percent|per cent|mg/kg)", re.I)
+THOUSANDS = re.compile(r"^\d{1,3}(?:,\d{3})+$")
+# Numbers any answer may use: the whole, and the ppm conversion (1% = 10,000 ppm; 100% = 1,000,000 ppm).
+ALWAYS = {Decimal(100), Decimal(1), Decimal(10000), Decimal(1000000)}
+HYPOTHETICAL = ("if ", "exactly", "could", "would", "might", "may ")
 NUMS = re.compile(r"\d+(?:[.,]\d+)?")
 OP_WORDS = ("<", "≤", ">", "≥", "less than", "under ", "at most", "up to", "no more than", "not more than",
             "or less", "or below", "more than", "greater than", "at least", "over ", "or more", "below 0", "above 0")
@@ -43,6 +47,8 @@ class AResult:
 
 def _dec(s: str) -> Decimal | None:
     try:
+        if THOUSANDS.match(s):  # "10,000" in an English answer is ten thousand
+            return Decimal(s.replace(",", ""))
         return Decimal(s.replace(",", "."))
     except InvalidOperation:
         return None
@@ -69,11 +75,23 @@ def allowed_numbers(packet: dict) -> set[Decimal]:
     return {d for d in (_dec(n) for n in NUMS.findall(blob)) if d is not None}
 
 
+def _names_for(row: dict) -> set[str]:
+    """Any name a reader would recognize: as printed, its abbreviation in brackets, its CAS, its reference names."""
+    from .reference import names
+
+    out = {row["name"].lower()}
+    out |= {m.lower() for m in re.findall(r"\(([^()]+)\)", row["name"])}
+    if row.get("cas"):
+        out.add(row["cas"].lower())
+        out |= {a.lower() for a in names().get(row["cas"], [])}
+    return {n for n in out if len(n) >= 3}
+
+
 def check(answer: str, packet: dict) -> AResult:
     r = AResult()
     text = answer.replace("’", "'")
     low = text.lower()
-    ok_nums = allowed_numbers(packet)
+    ok_nums = allowed_numbers(packet) | ALWAYS
     ok_cas = set(find_all(json.dumps(packet)))
 
     for m in QTY.finditer(text):
@@ -92,9 +110,15 @@ def check(answer: str, packet: dict) -> AResult:
         nums = NUMS.findall(printed)
         if op and nums:
             v = _dec(nums[0])
+            thr = _dec(row.get("threshold_pct") or "")
             for s in sents:
                 vals = {_dec(n) for n in NUMS.findall(s)}
-                if v in vals and not any(w in s.lower() or w in s for w in OP_WORDS):
+                sl = s.lower()
+                if any(h in sl for h in HYPOTHETICAL):
+                    continue  # "if it is exactly 0.1%, it would meet the threshold" reasons about a value; it doesn't state one
+                if v == thr and "threshold" in sl:
+                    continue  # the number is the threshold, not the substance's concentration
+                if v in vals and not any(w in sl or w in s for w in OP_WORDS):
                     r.violations.append(AViolation(
                         "operator_dropped", f"Answer gives {row['name']} as {nums[0]} without the '{op[1]}' printed on the sheet: \"{s}\""))
                     break
@@ -114,7 +138,7 @@ def check(answer: str, packet: dict) -> AResult:
 
     for row in rows:
         if row["status"] == "cant_tell" and row["name"] != "(not extracted)":
-            if row["name"].lower() not in low and (not row["cas"] or row["cas"].lower() not in low):
+            if not any(n in low for n in _names_for(row)):
                 r.violations.append(AViolation("undecided_row_omitted", f"Answer doesn't mention {row['name']}, which code could not decide."))
     if want == "cant_tell" and "supplier" not in low:
         r.violations.append(AViolation("supplier_missing", "A \"can't tell\" answer must say to confirm with the supplier."))

@@ -2,8 +2,8 @@
 
     python sheets/build.py
 
-Writes sheets/text/FP-xx.md (what a text extraction of the PDF looks like) and
-sheets/pdf/FP-xx.pdf. All suppliers and products are fictional.
+Writes sheets/text/FP-xx.md (a tidy text version), sheets/pdf/FP-xx.pdf, and
+sheets/pdftext/FP-xx.txt (what a plain PDF text extraction gives, which is messier). All suppliers and products are fictional.
 """
 from __future__ import annotations
 
@@ -102,13 +102,22 @@ def to_pdf(s: dict, path: Path) -> None:
     doc.build(flow)
 
 
+def pdf_text(path: Path) -> str:
+    """What a plain PDF text extraction gives: no table markup, one cell per line, page breaks as form feeds."""
+    from pypdf import PdfReader
+
+    return "\f".join(p.extract_text() for p in PdfReader(str(path)).pages)
+
+
 def main() -> None:
     spec = yaml.safe_load((HERE / "spec.yaml").read_text())
     (HERE / "text").mkdir(exist_ok=True)
     (HERE / "pdf").mkdir(exist_ok=True)
+    (HERE / "pdftext").mkdir(exist_ok=True)
     for s in spec:
         (HERE / "text" / f"{s['id']}.md").write_text(to_text(s))
         to_pdf(s, HERE / "pdf" / f"{s['id']}.pdf")
+        (HERE / "pdftext" / f"{s['id']}.txt").write_text(pdf_text(HERE / "pdf" / f"{s['id']}.pdf"))
     print(f"built {len(spec)} sheets")
 
 

@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 from . import cas as casmod
 from .quantity import QuantityError, parse
-from .sheet import Row, section3
+from .sheet import QTY_SPAN, Row, section3
 
 
 @dataclass
@@ -36,6 +36,10 @@ class XResult:
 
 def _norm(s: str) -> str:
     return " ".join(s.replace(" ", " ").split())
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"\s+", "", s)
 
 
 def _cells(line: str) -> list[str]:
@@ -72,9 +76,15 @@ def check(rows: list[Row], text: str) -> XResult:
                     r.violations.append(XViolation(f"{what.lower()}_changed", i,
                                                    f"{label}: {what} is \"{got}\", but the sheet prints \"{printed}\"."))
         else:
-            for what, got in (("name", row.name), ("CAS", row.cas), ("concentration", row.concentration)):
+            for what, got in (("name", row.name), ("CAS", row.cas)):
                 if _norm(got) not in q:
                     r.violations.append(XViolation(f"{what.lower()}_changed", i, f"{label}: {what} \"{got}\" is not in its quote."))
+            # The concentration must be a whole quantity in the quote, operator and all: "0.1 %" inside "<0.1 %" fails.
+            spans = [_squash(m[0]) for m in QTY_SPAN.finditer(q)]
+            if _squash(row.concentration) not in spans:
+                printed = ", ".join(f'"{m[0].strip()}"' for m in QTY_SPAN.finditer(q)) or "nothing"
+                r.violations.append(XViolation("concentration_changed", i,
+                                               f"{label}: concentration is \"{row.concentration}\", but the sheet prints {printed}."))
         try:
             parse(row.concentration)
         except QuantityError:
@@ -89,6 +99,17 @@ def check(rows: list[Row], text: str) -> XResult:
         if line not in covered:
             r.missing.append(line)
             r.violations.append(XViolation("row_missing", None, f"A composition row was not extracted: \"{line}\"."))
+    if not lines:
+        # No table markup (a plain PDF extraction): every concentration printed in section 3 must sit inside a quoted row.
+        covered_spans = []
+        for qq in covered:
+            start = sec.find(qq)
+            if start >= 0:
+                covered_spans.append((start, start + len(qq)))
+        for m in QTY_SPAN.finditer(sec):
+            if not any(a <= m.start() and m.end() <= b for a, b in covered_spans):
+                r.violations.append(XViolation("row_missing", None,
+                                               f"A concentration in section 3, \"{m[0].strip()}\", is in no extracted row."))
     # Belt and braces for sheets without a clean table: every CAS-shaped token must belong to some row.
     got = {_norm(x.cas) for x in rows}
     for tok in casmod.find_all(section3(text)):

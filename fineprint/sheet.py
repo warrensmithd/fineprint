@@ -13,7 +13,8 @@ from pathlib import Path
 from . import cas as casmod
 
 SHEETS = Path(__file__).resolve().parent.parent / "sheets"
-SEC3 = re.compile(r"^##?\s*Section 3\b.*?$(.*?)^##?\s*Section 4\b", re.S | re.M | re.I)
+SEC3 = re.compile(r"^#*\s*Section 3\b.*?$(.*?)^#*\s*Section 4\b", re.S | re.M | re.I)
+SOURCES = {"text": ("text", "md"), "pdf": ("pdftext", "txt")}
 
 
 @dataclass(frozen=True)
@@ -24,8 +25,10 @@ class Row:
     quote: str = ""  # the exact text the row was read from
 
 
-def load(sheet_id: str, directory: Path | None = None) -> str:
-    return ((directory or SHEETS) / "text" / f"{sheet_id}.md").read_text()
+def load(sheet_id: str, directory: Path | None = None, source: str = "text") -> str:
+    """`text` is the tidy Markdown version; `pdf` is a plain text extraction of the PDF."""
+    folder, ext = SOURCES[source]
+    return ((directory or SHEETS) / folder / f"{sheet_id}.{ext}").read_text()
 
 
 def ids(directory: Path | None = None) -> list[str]:
@@ -47,6 +50,28 @@ def reference_rows(text: str) -> list[Row]:
             continue
         out.append(Row(cells[0], cells[1], cells[2], line.strip()))
     return out
+
+
+QTY_SPAN = re.compile(r"(?:<=|>=|≤|≥|<|>)?\s*\d+(?:[.,]\d+)?(?:\s*(?:-|–|to)\s*(?:<=|>=|≤|≥|<|>)?\s*\d+(?:[.,]\d+)?)?\s*(?:%|ppm|mg/kg)")
+
+
+def reference_rows_plain(text: str) -> list[Row]:
+    """The answer key for a plain PDF text extraction: name, CAS and concentration on three lines."""
+    lines = [l.replace("\f", "").strip() for l in section3(text).splitlines()]
+    lines = [l for l in lines if l]
+    out, i = [], 0
+    while i + 2 < len(lines):
+        name, cas, conc = lines[i:i + 3]
+        if QTY_SPAN.fullmatch(conc) and name not in ("Substance", "CAS No.", "Concentration"):
+            out.append(Row(name, cas, conc, f"{name} {cas} {conc}"))
+            i += 3
+        else:
+            i += 1
+    return out
+
+
+def any_rows(text: str) -> list[Row]:
+    return reference_rows(text) or reference_rows_plain(text)
 
 
 def cas_tokens(text: str) -> list[str]:

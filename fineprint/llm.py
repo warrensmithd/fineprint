@@ -34,11 +34,11 @@ class MockLLM:
     name = "mock"
 
     def complete(self, system: str, user: str) -> str:
-        from .sheet import reference_rows
+        from .sheet import any_rows
 
         start, end = user.find("<sheet>"), user.find("</sheet>")
         if start >= 0 and end > start:
-            rows = reference_rows(user[start + 7:end])
+            rows = any_rows(user[start + 7:end])
             return json.dumps([{"name": r.name, "cas": r.cas, "concentration": r.concentration, "quote": r.quote}
                                for r in rows], ensure_ascii=False)
         return "[]"

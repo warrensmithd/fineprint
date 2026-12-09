@@ -1,0 +1,51 @@
+Safety Data Sheet: Heavy Duty Cleaner
+Sample Supplier 08 (fictional) | Revision 3
+Section 1: Identification
+Product name: Heavy Duty Cleaner
+Supplier: Sample Supplier 08 (fictional)
+Recommended use: Industrial surface cleaner
+Emergency telephone: 000-000-0000 (fictional)
+Section 2: Hazard identification
+Signal word: Danger
+H314 Causes severe skin burns and eye damage.
+Section 3: Composition and information on ingredients
+ Substance
+CAS No.
+Concentration
+Water
+7732-18-5
+70 - 80 %
+Sodium hydroxide
+1310-73-2
+1 - 3 %
+Proprietary surfactant
+Trade secret
+1 - 5 %
+The identity of the proprietary component is withheld as a trade secret.
+Section 4: First-aid measures
+Eyes: rinse with water for several minutes. Skin: wash with soap and water. If swallowed:
+get medical advice.
+Section 5: Fire-fighting measures
+Use dry chemical, foam or carbon dioxide. Do not use a solid water stream.
+Section 6: Accidental release measures
+Ventilate the area. Absorb with inert material and place in a closed container.
+Section 7: Handling and storage
+Keep the container closed. Store in a cool, well-ventilated place.
+Section 8: Exposure controls and personal protection
+Wear protective gloves and eye protection.
+Section 9: Physical and chemical properties
+Liquid. Characteristic odour.
+Section 10: Stability and reactivity
+Stable under normal conditions.
+Section 11: Toxicological information
+See section 2 for the hazard statements.
+Section 12: Ecological information
+No data available.
+Section 13: Disposal considerations
+Dispose of in line with local regulations.
+Section 14: Transport information
+See the shipping documents.
+Section 15: Regulatory information
+This sheet is fictional and was written for a software demonstration.
+Section 16: Other information
+Revision 3. Fictional document; not for use with any real product.

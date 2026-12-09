@@ -1,0 +1,54 @@
+Safety Data Sheet: Anti-Corrosion Primer Grey
+Sample Supplier 09 (fictional) | Revision 3
+Section 1: Identification
+Product name: Anti-Corrosion Primer Grey
+Supplier: Sample Supplier 09 (fictional)
+Recommended use: Metal primer
+Emergency telephone: 000-000-0000 (fictional)
+Section 2: Hazard identification
+Signal word: Danger
+H225 Highly flammable liquid and vapour.
+H360 May damage fertility or the unborn child.
+Section 3: Composition and information on ingredients
+ Substance
+CAS No.
+Concentration
+Toluene
+108-88-3
+10 - 20 %
+Isopropanol
+67-63-0
+5 - 10 %
+Acetone
+67-64-1
+5 - 10 %
+Lead
+7439-92-1
+0.08 %
+Section 4: First-aid measures
+Eyes: rinse with water for several minutes. Skin: wash with soap and water. If swallowed:
+get medical advice.
+Section 5: Fire-fighting measures
+Use dry chemical, foam or carbon dioxide. Do not use a solid water stream.
+Section 6: Accidental release measures
+Ventilate the area. Absorb with inert material and place in a closed container.
+Section 7: Handling and storage
+Keep the container closed. Store in a cool, well-ventilated place.
+Section 8: Exposure controls and personal protection
+Wear protective gloves and eye protection.
+Section 9: Physical and chemical properties
+Liquid. Characteristic odour.
+Section 10: Stability and reactivity
+Stable under normal conditions.
+Section 11: Toxicological information
+See section 2 for the hazard statements.
+Section 12: Ecological information
+No data available.
+Section 13: Disposal considerations
+Dispose of in line with local regulations.
+Section 14: Transport information
+See the shipping documents.
+Section 15: Regulatory information
+This sheet is fictional and was written for a software demonstration.
+Section 16: Other information
+Revision 3. Fictional document; not for use with any real product.

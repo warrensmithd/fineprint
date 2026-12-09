@@ -15,7 +15,7 @@ def main(path: str) -> None:
     errs = [r for r in data["results"] if "error" in r]
     pipe = [r for r in rs if r["mode"] == "pipeline"]
     raw = [r for r in rs if r["mode"] == "raw"]
-    print(f"# Fineprint benchmark: {data['provider']} {data.get('model') or ''}\n")
+    print(f"# Fineprint benchmark: {data['provider']} {data.get('model') or ''}, source: {data.get('source', 'text')}\n")
     print("| Setup | Right verdict |\n| --- | --- |")
     if pipe:
         print(f"| Pipeline, no extraction gate | {sum(r['ungated_verdict'] == r['truth'] for r in pipe)} of {len(pipe)} |")

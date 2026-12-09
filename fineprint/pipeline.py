@@ -52,7 +52,9 @@ def packet_for(text: str, v: compute.Verdict) -> dict:
             continue
         decisive.append({"name": r.name, "cas": r.cas, "printed": r.concentration, "interval": r.interval,
                          "threshold_pct": r.threshold, "status": r.status, "reason": r.reason})
-    return {"product": product_name(text), "list": LIST_NAME, "verdict": v.verdict, "decisive": decisive,
+    thresholds = [{"name": s.name, "cas": s.cas, "threshold_pct": str(s.threshold)} for s in listed().values()]
+    return {"product": product_name(text), "list": LIST_NAME, "list_thresholds": thresholds,
+            "verdict": v.verdict, "decisive": decisive,
             "not_listed": [{"name": r.name, "cas": r.cas, "printed": r.concentration}
                            for r in v.rows if r.status == "not_listed"], "warnings": v.warnings}
 

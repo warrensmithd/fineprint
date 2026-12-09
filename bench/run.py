@@ -34,7 +34,7 @@ def _n(s: str) -> str:
 
 
 def row_accuracy(got, want) -> dict:
-    key = lambda r: _n(r.quote)  # noqa: E731
+    key = lambda r: (_n(r.name), _n(r.cas))  # noqa: E731
     g = {key(r): r for r in got}
     fields = {"name": 0, "cas": 0, "concentration": 0}
     found = 0
@@ -48,8 +48,8 @@ def row_accuracy(got, want) -> dict:
     return {"rows": len(want), "found": found, **fields, "extra": max(0, len(got) - found)}
 
 
-def run_pipeline(sid: str, llm) -> dict:
-    text = sheet.load(sid)
+def run_pipeline(sid: str, llm, source: str = "text") -> dict:
+    text = sheet.load(sid, source=source)
     t0 = time.perf_counter()
     r = pipeline.run(text, llm)
     first = r.extraction.attempts[0]
@@ -57,16 +57,16 @@ def run_pipeline(sid: str, llm) -> dict:
     return {"sheet": sid, "mode": "pipeline", "truth": TRUTH[sid]["verdict"], "verdict": r.packet["verdict"],
             "ungated_verdict": ungated, "extraction_source": r.extraction.source,
             "first_extraction_violations": [vars(v) for v in first.violations],
-            "row_accuracy": row_accuracy(first.rows, sheet.reference_rows(text)),
+            "row_accuracy": row_accuracy(first.rows, sheet.reference_rows(sheet.load(sid))),
             "answer_source": r.source, "stated_verdict": agate.stated_verdict(r.answer),
             "result": r.to_dict(), "s": round(time.perf_counter() - t0, 1)}
 
 
-def run_raw(sid: str, llm) -> dict:
-    text = sheet.load(sid)
+def run_raw(sid: str, llm, source: str = "text") -> dict:
+    text = sheet.load(sid, source=source)
     t0 = time.perf_counter()
     answer = llm.complete(pipeline.RAW_SYSTEM, pipeline.raw_prompt(text))
-    truth_packet = pipeline.packet_for(text, compute.judge(sheet.reference_rows(text)))
+    truth_packet = pipeline.packet_for(text, compute.judge(sheet.reference_rows(sheet.load(sid))))
     g = agate.check(answer, truth_packet)
     return {"sheet": sid, "mode": "raw", "truth": TRUTH[sid]["verdict"], "stated_verdict": agate.stated_verdict(answer),
             "answer": answer, "violations": [vars(v) for v in g.violations], "s": round(time.perf_counter() - t0, 1)}
@@ -78,6 +78,8 @@ def main() -> None:
     ap.add_argument("--provider")
     ap.add_argument("--mode", choices=["both", "pipeline", "raw"], default="both")
     ap.add_argument("--sheets", nargs="*")
+    ap.add_argument("--source", choices=["text", "pdf"], default="text",
+                    help="text: tidy Markdown tables; pdf: a plain text extraction of the PDF, one cell per line")
     ap.add_argument("--out")
     a = ap.parse_args()
     llm = get_llm(a.provider)
@@ -86,7 +88,8 @@ def main() -> None:
               "Set FINEPRINT_PROVIDER=anthropic and ANTHROPIC_API_KEY to benchmark a real model.", flush=True)
     else:
         print(f"Provider: {llm.name} ({getattr(llm, 'model', '')})", flush=True)
-    out = Path(a.out or ROOT / "bench" / f"results-{date.today().isoformat()}.json")
+    suffix = "" if a.source == "text" else f"-{a.source}"
+    out = Path(a.out or ROOT / "bench" / f"results-{date.today().isoformat()}{suffix}.json")
     ids = a.sheets or sheet.ids()
     modes = ["pipeline", "raw"] if a.mode == "both" else [a.mode]
     results = []
@@ -95,7 +98,7 @@ def main() -> None:
         for sid in ids:
             for m in modes:
                 try:
-                    res = run_pipeline(sid, llm) if m == "pipeline" else run_raw(sid, llm)
+                    res = run_pipeline(sid, llm, a.source) if m == "pipeline" else run_raw(sid, llm, a.source)
                 except Exception as e:  # record the failure, with its underlying cause
                     cause = e.__cause__ or e.__context__
                     res = {"sheet": sid, "mode": m, "error": repr(e) + (f" caused by {cause!r}" if cause else "")}
@@ -110,7 +113,7 @@ def main() -> None:
                     continue
                 ok = res.get("stated_verdict") == res.get("truth")
                 print(f"run {run} {sid} {m:8} {'ok ' if ok else 'BAD'} {res.get('stated_verdict')} (truth {res.get('truth')})", flush=True)
-                out.write_text(json.dumps({"provider": llm.name, "model": getattr(llm, "model", None),
+                out.write_text(json.dumps({"provider": llm.name, "model": getattr(llm, "model", None), "source": a.source,
                                            "results": results}, indent=1, ensure_ascii=False))
     print(f"wrote {out}")
 
