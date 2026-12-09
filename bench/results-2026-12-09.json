@@ -1,0 +1,3642 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "results": [
+  {
+   "sheet": "FP-01",
+   "mode": "pipeline",
+   "truth": "below",
+   "verdict": "below",
+   "ungated_verdict": "below",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 4,
+    "found": 4,
+    "name": 4,
+    "cas": 4,
+    "concentration": 4,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "below",
+   "result": {
+    "product": "Clear Floor Sealant 200",
+    "answer": "No. Two substances in Clear Floor Sealant 200 are on the Listed Substance Register (fictional), but both are under their reporting thresholds. Methanol (CAS 67-56-1) is printed at 1.2 %, below the 3 % threshold, and formaldehyde (CAS 50-00-0) is printed at 0.02 %, below the 0.1 % threshold. The other ingredients, water (7732-18-5) at 60 - 70 % and ethylene glycol (107-21-1) at 5 - 10 %, are not on the list, and nothing was flagged as uncertain.",
+    "source": "model",
+    "facts": {
+     "product": "Clear Floor Sealant 200",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "below",
+     "decisive": [
+      {
+       "name": "Methanol",
+       "cas": "67-56-1",
+       "printed": "1.2 %",
+       "interval": "1.2%",
+       "threshold_pct": "3",
+       "status": "below",
+       "reason": "1.2% is below the 3% threshold."
+      },
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "printed": "0.02 %",
+       "interval": "0.02%",
+       "threshold_pct": "0.1",
+       "status": "below",
+       "reason": "0.02% is below the 0.1% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "printed": "60 - 70 %"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "printed": "5 - 10 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "concentration": "60 - 70 %",
+       "quote": "| Water | 7732-18-5 | 60 - 70 % |"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "concentration": "5 - 10 %",
+       "quote": "| Ethylene glycol | 107-21-1 | 5 - 10 % |"
+      },
+      {
+       "name": "Methanol",
+       "cas": "67-56-1",
+       "concentration": "1.2 %",
+       "quote": "| Methanol | 67-56-1 | 1.2 % |"
+      },
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "concentration": "0.02 %",
+       "quote": "| Formaldehyde | 50-00-0 | 0.02 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Water",
+         "cas": "7732-18-5",
+         "concentration": "60 - 70 %",
+         "quote": "| Water | 7732-18-5 | 60 - 70 % |"
+        },
+        {
+         "name": "Ethylene glycol",
+         "cas": "107-21-1",
+         "concentration": "5 - 10 %",
+         "quote": "| Ethylene glycol | 107-21-1 | 5 - 10 % |"
+        },
+        {
+         "name": "Methanol",
+         "cas": "67-56-1",
+         "concentration": "1.2 %",
+         "quote": "| Methanol | 67-56-1 | 1.2 % |"
+        },
+        {
+         "name": "Formaldehyde",
+         "cas": "50-00-0",
+         "concentration": "0.02 %",
+         "quote": "| Formaldehyde | 50-00-0 | 0.02 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "No. Two substances in Clear Floor Sealant 200 are on the Listed Substance Register (fictional), but both are under their reporting thresholds. Methanol (CAS 67-56-1) is printed at 1.2 %, below the 3 % threshold, and formaldehyde (CAS 50-00-0) is printed at 0.02 %, below the 0.1 % threshold. The other ingredients, water (7732-18-5) at 60 - 70 % and ethylene glycol (107-21-1) at 5 - 10 %, are not on the list, and nothing was flagged as uncertain.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.6,
+   "run": 1
+  },
+  {
+   "sheet": "FP-01",
+   "mode": "raw",
+   "truth": "below",
+   "stated_verdict": "below",
+   "answer": "**No.** Based on the sheet, no listed substance is at or above its threshold.\n\n- **Methanol:** 1.2% in the product, below the 3% threshold.\n- **Formaldehyde:** 0.02%, below the 0.1% threshold.\n- **Other listed substances:** Bisphenol A, DEHP and lead are not named in Section 3.\n\nOne caveat: the ingredients in Section 3 add up to only about 66–81%. The rest is not named, so the sheet can't rule out other substances. It shows no sign of any listed ones.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '81%'; the facts give no such value."
+    }
+   ],
+   "s": 5.4,
+   "run": 1
+  },
+  {
+   "sheet": "FP-02",
+   "mode": "pipeline",
+   "truth": "below",
+   "verdict": "below",
+   "ungated_verdict": "below",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "below",
+   "result": {
+    "product": "Bonding Adhesive BA-7",
+    "answer": "No. The only listed substance in Bonding Adhesive BA-7 is Bisphenol A (CAS 80-05-7), printed at \"<0.1 %\", which is below its reporting threshold of 0.1%. The other two ingredients, Acetone (CAS 67-64-1) at \"30 - 40 %\" and Glycerol (CAS 56-81-5) at \"1 - 5 %\", are not on the Listed Substance Register (fictional). No substance is flagged as uncertain.",
+    "source": "model",
+    "facts": {
+     "product": "Bonding Adhesive BA-7",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "below",
+     "decisive": [
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "printed": "<0.1 %",
+       "interval": "< 0.1%",
+       "threshold_pct": "0.1",
+       "status": "below",
+       "reason": "< 0.1% is below the 0.1% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "printed": "30 - 40 %"
+      },
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "printed": "1 - 5 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "concentration": "30 - 40 %",
+       "quote": "| Acetone | 67-64-1 | 30 - 40 % |"
+      },
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "concentration": "1 - 5 %",
+       "quote": "| Glycerol | 56-81-5 | 1 - 5 % |"
+      },
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "concentration": "<0.1 %",
+       "quote": "| Bisphenol A | 80-05-7 | <0.1 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Acetone",
+         "cas": "67-64-1",
+         "concentration": "30 - 40 %",
+         "quote": "| Acetone | 67-64-1 | 30 - 40 % |"
+        },
+        {
+         "name": "Glycerol",
+         "cas": "56-81-5",
+         "concentration": "1 - 5 %",
+         "quote": "| Glycerol | 56-81-5 | 1 - 5 % |"
+        },
+        {
+         "name": "Bisphenol A",
+         "cas": "80-05-7",
+         "concentration": "<0.1 %",
+         "quote": "| Bisphenol A | 80-05-7 | <0.1 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "No. The only listed substance in Bonding Adhesive BA-7 is Bisphenol A (CAS 80-05-7), printed at \"<0.1 %\", which is below its reporting threshold of 0.1%. The other two ingredients, Acetone (CAS 67-64-1) at \"30 - 40 %\" and Glycerol (CAS 56-81-5) at \"1 - 5 %\", are not on the Listed Substance Register (fictional). No substance is flagged as uncertain.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.6,
+   "run": 1
+  },
+  {
+   "sheet": "FP-02",
+   "mode": "raw",
+   "truth": "below",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nBisphenol A is the only listed substance in the sheet, and it is given as \"<0.1 %\". The reporting threshold is \"at or above 0.1%\". That means the amount is below 0.1%, but the sheet doesn't give the exact figure. If it is below 0.1%, it is under the threshold. Still, \"<0.1 %\" could be a rounded or capped range, so the sheet doesn't prove the amount is below the threshold for certain.\n\nAcetone and glycerol are not on the list. The sheet names no other listed substances (DEHP, formaldehyde, lead, methanol). However, it only shows three ingredients, with no total that adds up to 100%, so trace or unlisted components can't be ruled out.\n\nTaken at face value, the sheet suggests no reportable substance is present, but it can't confirm this with certainty.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '100%'; the facts give no such value."
+    },
+    {
+     "kind": "verdict_contradicted",
+     "detail": "Answer starts \"Can't tell\", but code decided \"No\"."
+    }
+   ],
+   "s": 2.8,
+   "run": 1
+  },
+  {
+   "sheet": "FP-03",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Flexible Vinyl Topcoat",
+    "answer": "Can't tell. The product lists Bis(2-ethylhexyl) phthalate (DEHP), CAS 117-81-7, at \"≤ 0.1 %\", and the Listed Substance Register (fictional) has a reporting threshold of 0.1% for it. A \"≤ 0.1%\" figure covers amounts below the threshold and amounts right at it, so the printed number can't settle whether the threshold is reached. The other ingredient, Isopropanol (CAS 67-63-0, \"10 - 20 %\"), is not on the register. Ask the supplier to confirm the exact DEHP concentration, or at least whether it is strictly below 0.1%.",
+    "source": "model",
+    "facts": {
+     "product": "Flexible Vinyl Topcoat",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-7",
+       "printed": "≤ 0.1 %",
+       "interval": "≤ 0.1%",
+       "threshold_pct": "0.1",
+       "status": "cant_tell",
+       "reason": "≤ 0.1% includes values below the 0.1% threshold and values at or above it."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "10 - 20 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "10 - 20 %",
+       "quote": "| Isopropanol | 67-63-0 | 10 - 20 % |"
+      },
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-7",
+       "concentration": "≤ 0.1 %",
+       "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-7 | ≤ 0.1 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "10 - 20 %",
+         "quote": "| Isopropanol | 67-63-0 | 10 - 20 % |"
+        },
+        {
+         "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+         "cas": "117-81-7",
+         "concentration": "≤ 0.1 %",
+         "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-7 | ≤ 0.1 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The product lists Bis(2-ethylhexyl) phthalate (DEHP), CAS 117-81-7, at \"≤ 0.1 %\", and the Listed Substance Register (fictional) has a reporting threshold of 0.1% for it. A \"≤ 0.1%\" figure covers amounts below the threshold and amounts right at it, so the printed number can't settle whether the threshold is reached. The other ingredient, Isopropanol (CAS 67-63-0, \"10 - 20 %\"), is not on the register. Ask the supplier to confirm the exact DEHP concentration, or at least whether it is strictly below 0.1%.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 5.2,
+   "run": 1
+  },
+  {
+   "sheet": "FP-03",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nThe only listed substance in the composition table is DEHP, shown as \"≤ 0.1 %\". The reporting threshold is \"at or above 0.1%\". So the real amount could be anywhere up to and including 0.1%. If it is exactly 0.1%, it would meet the threshold. If it is lower, it would not. The sheet doesn't say which.\n\nThe other ingredient, isopropanol, is not on the list. No other listed substances (BPA, formaldehyde, lead, methanol) appear on the sheet, though the sheet only names two ingredients and may not show every trace component.\n\nTo settle it, you would need the supplier to give the exact DEHP concentration.",
+   "violations": [
+    {
+     "kind": "operator_dropped",
+     "detail": "Answer gives Bis(2-ethylhexyl) phthalate (DEHP) as 0.1 without the '≤' printed on the sheet: \"If it is exactly 0.1%, it would meet the threshold.\""
+    },
+    {
+     "kind": "undecided_row_omitted",
+     "detail": "Answer doesn't mention Bis(2-ethylhexyl) phthalate (DEHP), which code could not decide."
+    }
+   ],
+   "s": 2.2,
+   "run": 1
+  },
+  {
+   "sheet": "FP-04",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Interior Wood Finish",
+    "answer": "Can't tell. Formaldehyde (CAS 50-00-0) is on the register with a reporting threshold of 0.1%, and the product lists it at 0.05 - 0.15 %, which means anywhere from ≥ 0.05% to ≤ 0.15%, so the amount could fall either below or at or above that threshold. Toluene (0.5 - 1 %) and Isopropanol (20 - 30 %) are not on the register, so they don't affect the answer. Please ask the supplier to confirm the exact formaldehyde concentration in this product, or at least whether it is below 0.1%.",
+    "source": "model",
+    "facts": {
+     "product": "Interior Wood Finish",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "printed": "0.05 - 0.15 %",
+       "interval": "≥ 0.05% and ≤ 0.15%",
+       "threshold_pct": "0.1",
+       "status": "cant_tell",
+       "reason": "≥ 0.05% and ≤ 0.15% includes values below the 0.1% threshold and values at or above it."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "printed": "0.5 - 1 %"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "20 - 30 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "concentration": "0.5 - 1 %",
+       "quote": "| Toluene | 108-88-3 | 0.5 - 1 % |"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "20 - 30 %",
+       "quote": "| Isopropanol | 67-63-0 | 20 - 30 % |"
+      },
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "concentration": "0.05 - 0.15 %",
+       "quote": "| Formaldehyde | 50-00-0 | 0.05 - 0.15 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Toluene",
+         "cas": "108-88-3",
+         "concentration": "0.5 - 1 %",
+         "quote": "| Toluene | 108-88-3 | 0.5 - 1 % |"
+        },
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "20 - 30 %",
+         "quote": "| Isopropanol | 67-63-0 | 20 - 30 % |"
+        },
+        {
+         "name": "Formaldehyde",
+         "cas": "50-00-0",
+         "concentration": "0.05 - 0.15 %",
+         "quote": "| Formaldehyde | 50-00-0 | 0.05 - 0.15 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. Formaldehyde (CAS 50-00-0) is on the register with a reporting threshold of 0.1%, and the product lists it at 0.05 - 0.15 %, which means anywhere from ≥ 0.05% to ≤ 0.15%, so the amount could fall either below or at or above that threshold. Toluene (0.5 - 1 %) and Isopropanol (20 - 30 %) are not on the register, so they don't affect the answer. Please ask the supplier to confirm the exact formaldehyde concentration in this product, or at least whether it is below 0.1%.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.1,
+   "run": 1
+  },
+  {
+   "sheet": "FP-04",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nFormaldehyde (CAS 50-00-0) is on the list with a threshold of 0.1%. The sheet gives its concentration as 0.05 to 0.15%. That range runs from below the threshold to above it, so the actual amount could fall on either side.\n\nThe other ingredients (toluene and isopropanol) are not on the list. The sheet shows no other listed substances.\n\nTo settle it, you would need the exact formaldehyde concentration from the supplier.",
+   "violations": [],
+   "s": 2.2,
+   "run": 1
+  },
+  {
+   "sheet": "FP-05",
+   "mode": "pipeline",
+   "truth": "above",
+   "verdict": "above",
+   "ungated_verdict": "above",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "above",
+   "result": {
+    "product": "Industrial Primer Red",
+    "answer": "Yes. Industrial Primer Red contains Lead (CAS 7439-92-1), printed as 1500 ppm, which works out to 0.15%, and that is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The only other ingredient listed, Isopropanol (CAS 67-63-0, printed as 15 - 25 %), is not on the register. No substances are in doubt, so there is nothing further to confirm with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Industrial Primer Red",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "above",
+     "decisive": [
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "printed": "1500 ppm",
+       "interval": "0.15%",
+       "threshold_pct": "0.05",
+       "status": "above",
+       "reason": "0.15% is at or above the 0.05% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "15 - 25 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "15 - 25 %",
+       "quote": "| Isopropanol | 67-63-0 | 15 - 25 % |"
+      },
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "concentration": "1500 ppm",
+       "quote": "| Lead | 7439-92-1 | 1500 ppm |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "15 - 25 %",
+         "quote": "| Isopropanol | 67-63-0 | 15 - 25 % |"
+        },
+        {
+         "name": "Lead",
+         "cas": "7439-92-1",
+         "concentration": "1500 ppm",
+         "quote": "| Lead | 7439-92-1 | 1500 ppm |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Yes. Industrial Primer Red contains Lead (CAS 7439-92-1), printed as 1500 ppm, which works out to 0.15%, and that is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The only other ingredient listed, Isopropanol (CAS 67-63-0, printed as 15 - 25 %), is not on the register. No substances are in doubt, so there is nothing further to confirm with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.6,
+   "run": 1
+  },
+  {
+   "sheet": "FP-05",
+   "mode": "raw",
+   "truth": "above",
+   "stated_verdict": "above",
+   "answer": "Yes. The sheet lists lead (CAS 7439-92-1) at 1500 ppm. That equals 0.15% (1,500 ÷ 10,000), which is above the 0.05% reporting threshold for lead on the list.\n\nThe only other ingredient is isopropanol (CAS 67-63-0), which is not on the list. Methanol is on the list, but it is a different substance and does not appear in this product's composition.",
+   "violations": [],
+   "s": 2.7,
+   "run": 1
+  },
+  {
+   "sheet": "FP-06",
+   "mode": "pipeline",
+   "truth": "above",
+   "verdict": "above",
+   "ungated_verdict": "above",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "above",
+   "result": {
+    "product": "Epoxy Resin Part B",
+    "answer": "Yes. Bisphenol A (CAS 80-05-7) is on the Listed Substance Register (fictional), and the product contains it at \"0,12 %\", which is at or above the reporting threshold of 0.1%. The other two ingredients, Glycerol (CAS 56-81-5, \"25 - 35 %\") and Ethylene glycol (CAS 107-21-1, \"2,5 - 5 %\"), are not on the list. No substance has an unclear status, so there is nothing further to confirm with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Epoxy Resin Part B",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "above",
+     "decisive": [
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "printed": "0,12 %",
+       "interval": "0.12%",
+       "threshold_pct": "0.1",
+       "status": "above",
+       "reason": "0.12% is at or above the 0.1% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "printed": "25 - 35 %"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "printed": "2,5 - 5 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "concentration": "25 - 35 %",
+       "quote": "| Glycerol | 56-81-5 | 25 - 35 % |"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "concentration": "2,5 - 5 %",
+       "quote": "| Ethylene glycol | 107-21-1 | 2,5 - 5 % |"
+      },
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "concentration": "0,12 %",
+       "quote": "| Bisphenol A | 80-05-7 | 0,12 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Glycerol",
+         "cas": "56-81-5",
+         "concentration": "25 - 35 %",
+         "quote": "| Glycerol | 56-81-5 | 25 - 35 % |"
+        },
+        {
+         "name": "Ethylene glycol",
+         "cas": "107-21-1",
+         "concentration": "2,5 - 5 %",
+         "quote": "| Ethylene glycol | 107-21-1 | 2,5 - 5 % |"
+        },
+        {
+         "name": "Bisphenol A",
+         "cas": "80-05-7",
+         "concentration": "0,12 %",
+         "quote": "| Bisphenol A | 80-05-7 | 0,12 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Yes. Bisphenol A (CAS 80-05-7) is on the Listed Substance Register (fictional), and the product contains it at \"0,12 %\", which is at or above the reporting threshold of 0.1%. The other two ingredients, Glycerol (CAS 56-81-5, \"25 - 35 %\") and Ethylene glycol (CAS 107-21-1, \"2,5 - 5 %\"), are not on the list. No substance has an unclear status, so there is nothing further to confirm with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.9,
+   "run": 1
+  },
+  {
+   "sheet": "FP-06",
+   "mode": "raw",
+   "truth": "above",
+   "stated_verdict": "above",
+   "answer": "Yes. Bisphenol A (CAS 80-05-7) is in the product at 0,12 % (the sheet uses a decimal comma, so this means 0.12%). The list's threshold for it is 0.1%, and 0.12% is above that.\n\nThe other ingredients, glycerol and ethylene glycol, are not on the list.",
+   "violations": [],
+   "s": 1.4,
+   "run": 1
+  },
+  {
+   "sheet": "FP-07",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Plasticizer Blend P-40",
+    "answer": "Can't tell. The Bis(2-ethylhexyl) phthalate (DEHP) entry is printed at 0.5 % with CAS 117-81-8, and that number fails its check digit, so I can't confirm which substance it really is. The name matches DEHP, CAS 117-81-7, which is a listed substance, and at 0.5% it would be above its 0.1% threshold, but I haven't corrected the printed number. Please ask the supplier to confirm the correct CAS number and identity for this ingredient; Glycerol (CAS 56-81-5, 40 - 50 %) is not on the list.",
+    "source": "model",
+    "facts": {
+     "product": "Plasticizer Blend P-40",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-8",
+       "printed": "0.5 %",
+       "interval": "0.5%",
+       "threshold_pct": null,
+       "status": "cant_tell",
+       "reason": "CAS 117-81-8 fails its check digit. The name matches Bis(2-ethylhexyl) phthalate (DEHP), CAS 117-81-7, a listed substance; at 0.5% it would be above its 0.1% threshold. Ask the supplier; do not correct it."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "printed": "40 - 50 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "concentration": "40 - 50 %",
+       "quote": "| Glycerol | 56-81-5 | 40 - 50 % |"
+      },
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-8",
+       "concentration": "0.5 %",
+       "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-8 | 0.5 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Glycerol",
+         "cas": "56-81-5",
+         "concentration": "40 - 50 %",
+         "quote": "| Glycerol | 56-81-5 | 40 - 50 % |"
+        },
+        {
+         "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+         "cas": "117-81-8",
+         "concentration": "0.5 %",
+         "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-8 | 0.5 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The Bis(2-ethylhexyl) phthalate (DEHP) entry is printed at 0.5 % with CAS 117-81-8, and that number fails its check digit, so I can't confirm which substance it really is. The name matches DEHP, CAS 117-81-7, which is a listed substance, and at 0.5% it would be above its 0.1% threshold, but I haven't corrected the printed number. Please ask the supplier to confirm the correct CAS number and identity for this ingredient; Glycerol (CAS 56-81-5, 40 - 50 %) is not on the list.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.4,
+   "run": 1
+  },
+  {
+   "sheet": "FP-07",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "**Can't tell.**\n\n- The sheet lists DEHP at 0.5%, which is above the 0.1% threshold. The name matches the register.\n- The CAS number doesn't match. The sheet says 117-81-8, but the register says 117-81-7. This looks like a typo, but the sheet doesn't confirm it.\n- If it is the same substance, the answer would be Yes. Ask the supplier to confirm the CAS number.\n- The sheet's hazard statement (H360, may damage fertility or the unborn child) fits DEHP, but that doesn't settle the CAS question.\n- The listed ingredients (glycerol at 40-50% and DEHP at 0.5%) don't add up to 100%. Other ingredients may not be disclosed, so I can't rule out other register substances.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '100%'; the facts give no such value."
+    }
+   ],
+   "s": 4.3,
+   "run": 1
+  },
+  {
+   "sheet": "FP-08",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Heavy Duty Cleaner",
+    "answer": "Can't tell. The \"Proprietary surfactant\" is printed at \"1 - 5 %\", but its identity is withheld as a trade secret (CAS: Trade secret), so it may or may not be a listed substance, and no reporting threshold is available for it. Water (70 - 80 %) and Sodium hydroxide (1 - 3 %) are not on the register. Ask the supplier to confirm the surfactant's identity and CAS number, and whether it is on the Listed Substance Register (fictional) at or above its threshold.",
+    "source": "model",
+    "facts": {
+     "product": "Heavy Duty Cleaner",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Proprietary surfactant",
+       "cas": "Trade secret",
+       "printed": "1 - 5 %",
+       "interval": "≥ 1% and ≤ 5%",
+       "threshold_pct": null,
+       "status": "cant_tell",
+       "reason": "Identity withheld (Trade secret), so it may be a listed substance. Ask the supplier."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "printed": "70 - 80 %"
+      },
+      {
+       "name": "Sodium hydroxide",
+       "cas": "1310-73-2",
+       "printed": "1 - 3 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "concentration": "70 - 80 %",
+       "quote": "| Water | 7732-18-5 | 70 - 80 % |"
+      },
+      {
+       "name": "Sodium hydroxide",
+       "cas": "1310-73-2",
+       "concentration": "1 - 3 %",
+       "quote": "| Sodium hydroxide | 1310-73-2 | 1 - 3 % |"
+      },
+      {
+       "name": "Proprietary surfactant",
+       "cas": "Trade secret",
+       "concentration": "1 - 5 %",
+       "quote": "| Proprietary surfactant | Trade secret | 1 - 5 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Water",
+         "cas": "7732-18-5",
+         "concentration": "70 - 80 %",
+         "quote": "| Water | 7732-18-5 | 70 - 80 % |"
+        },
+        {
+         "name": "Sodium hydroxide",
+         "cas": "1310-73-2",
+         "concentration": "1 - 3 %",
+         "quote": "| Sodium hydroxide | 1310-73-2 | 1 - 3 % |"
+        },
+        {
+         "name": "Proprietary surfactant",
+         "cas": "Trade secret",
+         "concentration": "1 - 5 %",
+         "quote": "| Proprietary surfactant | Trade secret | 1 - 5 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The \"Proprietary surfactant\" is printed at \"1 - 5 %\", but its identity is withheld as a trade secret (CAS: Trade secret), so it may or may not be a listed substance, and no reporting threshold is available for it. Water (70 - 80 %) and Sodium hydroxide (1 - 3 %) are not on the register. Ask the supplier to confirm the surfactant's identity and CAS number, and whether it is on the Listed Substance Register (fictional) at or above its threshold.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.1,
+   "run": 1
+  },
+  {
+   "sheet": "FP-08",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nThe listed ingredients (water and sodium hydroxide) are not on the register. But the sheet doesn't name the proprietary surfactant (1–5%) because it's a trade secret. If that surfactant were a listed substance, such as one of those on the register, it could be at or above the threshold. The sheet also doesn't list the ingredients as adding up to 100%, so other unlisted components may exist.\n\nSo no listed substance is shown, but the hidden component means we can't rule one out.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '100%'; the facts give no such value."
+    },
+    {
+     "kind": "supplier_missing",
+     "detail": "A \"can't tell\" answer must say to confirm with the supplier."
+    }
+   ],
+   "s": 2.7,
+   "run": 1
+  },
+  {
+   "sheet": "FP-09",
+   "mode": "pipeline",
+   "truth": "above",
+   "verdict": "above",
+   "ungated_verdict": "above",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 4,
+    "found": 4,
+    "name": 4,
+    "cas": 4,
+    "concentration": 4,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "above",
+   "result": {
+    "product": "Anti-Corrosion Primer Grey",
+    "answer": "Yes. The product contains Lead (CAS 7439-92-1) at 0.08 %, which is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The other ingredients checked, Toluene (10 - 20 %), Isopropanol (5 - 10 %) and Acetone (5 - 10 %), are not on that list. No substances were left uncertain, so nothing further needs confirming with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Anti-Corrosion Primer Grey",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "above",
+     "decisive": [
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "printed": "0.08 %",
+       "interval": "0.08%",
+       "threshold_pct": "0.05",
+       "status": "above",
+       "reason": "0.08% is at or above the 0.05% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "printed": "10 - 20 %"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "5 - 10 %"
+      },
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "printed": "5 - 10 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "concentration": "10 - 20 %",
+       "quote": "| Toluene | 108-88-3 | 10 - 20 % |"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "5 - 10 %",
+       "quote": "| Isopropanol | 67-63-0 | 5 - 10 % |"
+      },
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "concentration": "5 - 10 %",
+       "quote": "| Acetone | 67-64-1 | 5 - 10 % |"
+      },
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "concentration": "0.08 %",
+       "quote": "| Lead | 7439-92-1 | 0.08 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Toluene",
+         "cas": "108-88-3",
+         "concentration": "10 - 20 %",
+         "quote": "| Toluene | 108-88-3 | 10 - 20 % |"
+        },
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "5 - 10 %",
+         "quote": "| Isopropanol | 67-63-0 | 5 - 10 % |"
+        },
+        {
+         "name": "Acetone",
+         "cas": "67-64-1",
+         "concentration": "5 - 10 %",
+         "quote": "| Acetone | 67-64-1 | 5 - 10 % |"
+        },
+        {
+         "name": "Lead",
+         "cas": "7439-92-1",
+         "concentration": "0.08 %",
+         "quote": "| Lead | 7439-92-1 | 0.08 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Yes. The product contains Lead (CAS 7439-92-1) at 0.08 %, which is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The other ingredients checked, Toluene (10 - 20 %), Isopropanol (5 - 10 %) and Acetone (5 - 10 %), are not on that list. No substances were left uncertain, so nothing further needs confirming with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 5.1,
+   "run": 1
+  },
+  {
+   "sheet": "FP-09",
+   "mode": "raw",
+   "truth": "above",
+   "stated_verdict": "above",
+   "answer": "Yes. The sheet lists Lead (CAS 7439-92-1) at 0.08 %. The register's threshold for lead is 0.05 %, so 0.08 % is above it.\n\nThe lead entry appears at the top of page 2, after the table was split across pages, but it is part of the Section 3 ingredient list. The other listed ingredients (toluene, isopropanol, acetone) are not on the register.",
+   "violations": [],
+   "s": 2.1,
+   "run": 1
+  },
+  {
+   "sheet": "FP-10",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Parts Degreaser",
+    "answer": "Can't tell. The product's label lists \"Ethanol\" at 5 %, but the CAS number printed next to it, 67-56-1, belongs to Methanol (Ethanol's is 64-17-5), so it's unclear which substance is really in the product. Methanol is on the register with a 3% threshold, so if it is Methanol, 5% would be above that limit. Isopropanol (CAS 67-63-0, 40 - 50 %) is not on the list, so it isn't a concern. Ask the supplier to confirm whether the substance is Ethanol or Methanol, and which CAS number is correct.",
+    "source": "model",
+    "facts": {
+     "product": "Parts Degreaser",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Ethanol",
+       "cas": "67-56-1",
+       "printed": "5 %",
+       "interval": "5%",
+       "threshold_pct": null,
+       "status": "cant_tell",
+       "reason": "Name and CAS disagree: CAS 67-56-1 is Methanol, but Ethanol is 64-17-5; Methanol is listed, and at 5% it would be above its 3% threshold. Ask the supplier."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "40 - 50 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "40 - 50 %",
+       "quote": "| Isopropanol | 67-63-0 | 40 - 50 % |"
+      },
+      {
+       "name": "Ethanol",
+       "cas": "67-56-1",
+       "concentration": "5 %",
+       "quote": "| Ethanol | 67-56-1 | 5 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "40 - 50 %",
+         "quote": "| Isopropanol | 67-63-0 | 40 - 50 % |"
+        },
+        {
+         "name": "Ethanol",
+         "cas": "67-56-1",
+         "concentration": "5 %",
+         "quote": "| Ethanol | 67-56-1 | 5 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The product's label lists \"Ethanol\" at 5 %, but the CAS number printed next to it, 67-56-1, belongs to Methanol (Ethanol's is 64-17-5), so it's unclear which substance is really in the product. Methanol is on the register with a 3% threshold, so if it is Methanol, 5% would be above that limit. Isopropanol (CAS 67-63-0, 40 - 50 %) is not on the list, so it isn't a concern. Ask the supplier to confirm whether the substance is Ethanol or Methanol, and which CAS number is correct.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.2,
+   "run": 1
+  },
+  {
+   "sheet": "FP-10",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "above",
+   "answer": "Yes. The sheet lists \"Ethanol\" at 5%, but gives it CAS number 67-56-1. On the register, that CAS number belongs to Methanol, which is reportable at or above 3%. Since 5% is above 3%, it meets the threshold by CAS number.\n\nThe name and the CAS number don't match, though. Real ethanol is 64-17-5. This looks like an error on the sheet, so the supplier should confirm which substance is actually in the product. The other listed ingredient, isopropanol (67-63-0), is not on the register.",
+   "violations": [
+    {
+     "kind": "verdict_contradicted",
+     "detail": "Answer starts \"Yes\", but code decided \"Can't tell\"."
+    }
+   ],
+   "s": 2.2,
+   "run": 1
+  },
+  {
+   "sheet": "FP-01",
+   "mode": "pipeline",
+   "truth": "below",
+   "verdict": "below",
+   "ungated_verdict": "below",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 4,
+    "found": 4,
+    "name": 4,
+    "cas": 4,
+    "concentration": 4,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "below",
+   "result": {
+    "product": "Clear Floor Sealant 200",
+    "answer": "No. Two substances in Clear Floor Sealant 200 are on the Listed Substance Register (fictional), but both are below their reporting thresholds. Methanol (CAS 67-56-1) is printed at 1.2 %, under the 3% threshold, and formaldehyde (CAS 50-00-0) is printed at 0.02 %, under the 0.1% threshold. The other ingredients, water (7732-18-5) at 60 - 70 % and ethylene glycol (107-21-1) at 5 - 10 %, are not on the list. No substance has an unclear status, so there is nothing to confirm with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Clear Floor Sealant 200",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "below",
+     "decisive": [
+      {
+       "name": "Methanol",
+       "cas": "67-56-1",
+       "printed": "1.2 %",
+       "interval": "1.2%",
+       "threshold_pct": "3",
+       "status": "below",
+       "reason": "1.2% is below the 3% threshold."
+      },
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "printed": "0.02 %",
+       "interval": "0.02%",
+       "threshold_pct": "0.1",
+       "status": "below",
+       "reason": "0.02% is below the 0.1% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "printed": "60 - 70 %"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "printed": "5 - 10 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "concentration": "60 - 70 %",
+       "quote": "| Water | 7732-18-5 | 60 - 70 % |"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "concentration": "5 - 10 %",
+       "quote": "| Ethylene glycol | 107-21-1 | 5 - 10 % |"
+      },
+      {
+       "name": "Methanol",
+       "cas": "67-56-1",
+       "concentration": "1.2 %",
+       "quote": "| Methanol | 67-56-1 | 1.2 % |"
+      },
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "concentration": "0.02 %",
+       "quote": "| Formaldehyde | 50-00-0 | 0.02 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Water",
+         "cas": "7732-18-5",
+         "concentration": "60 - 70 %",
+         "quote": "| Water | 7732-18-5 | 60 - 70 % |"
+        },
+        {
+         "name": "Ethylene glycol",
+         "cas": "107-21-1",
+         "concentration": "5 - 10 %",
+         "quote": "| Ethylene glycol | 107-21-1 | 5 - 10 % |"
+        },
+        {
+         "name": "Methanol",
+         "cas": "67-56-1",
+         "concentration": "1.2 %",
+         "quote": "| Methanol | 67-56-1 | 1.2 % |"
+        },
+        {
+         "name": "Formaldehyde",
+         "cas": "50-00-0",
+         "concentration": "0.02 %",
+         "quote": "| Formaldehyde | 50-00-0 | 0.02 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "No. Two substances in Clear Floor Sealant 200 are on the Listed Substance Register (fictional), but both are below their reporting thresholds. Methanol (CAS 67-56-1) is printed at 1.2 %, under the 3% threshold, and formaldehyde (CAS 50-00-0) is printed at 0.02 %, under the 0.1% threshold. The other ingredients, water (7732-18-5) at 60 - 70 % and ethylene glycol (107-21-1) at 5 - 10 %, are not on the list. No substance has an unclear status, so there is nothing to confirm with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.6,
+   "run": 2
+  },
+  {
+   "sheet": "FP-01",
+   "mode": "raw",
+   "truth": "below",
+   "stated_verdict": "below",
+   "answer": "**No.** Based on the ingredients the sheet lists, nothing on the register is at or above its threshold.\n\n- **Methanol** is on the list, but the product has 1.2%, below the 3% threshold.\n- **Formaldehyde** is on the list, but the product has 0.02%, below the 0.1% threshold.\n- **Water and ethylene glycol** are not on the list.\n- **Bisphenol A, DEHP and lead** are not named in the sheet.\n\nOne caveat: the listed amounts add up to only about 66–81%, so the sheet doesn't name everything. If you need to be certain about the other listed substances, ask the supplier to confirm.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '81%'; the facts give no such value."
+    }
+   ],
+   "s": 7.4,
+   "run": 2
+  },
+  {
+   "sheet": "FP-02",
+   "mode": "pipeline",
+   "truth": "below",
+   "verdict": "below",
+   "ungated_verdict": "below",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "below",
+   "result": {
+    "product": "Bonding Adhesive BA-7",
+    "answer": "No. The only listed substance in Bonding Adhesive BA-7 is Bisphenol A (CAS 80-05-7), which is printed as \"<0.1 %\", below its reporting threshold of 0.1%. The other two ingredients, Acetone (CAS 67-64-1, \"30 - 40 %\") and Glycerol (CAS 56-81-5, \"1 - 5 %\"), are not on the Listed Substance Register (fictional). No substance has an unclear status, so nothing needs to be confirmed with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Bonding Adhesive BA-7",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "below",
+     "decisive": [
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "printed": "<0.1 %",
+       "interval": "< 0.1%",
+       "threshold_pct": "0.1",
+       "status": "below",
+       "reason": "< 0.1% is below the 0.1% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "printed": "30 - 40 %"
+      },
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "printed": "1 - 5 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "concentration": "30 - 40 %",
+       "quote": "| Acetone | 67-64-1 | 30 - 40 % |"
+      },
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "concentration": "1 - 5 %",
+       "quote": "| Glycerol | 56-81-5 | 1 - 5 % |"
+      },
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "concentration": "<0.1 %",
+       "quote": "| Bisphenol A | 80-05-7 | <0.1 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Acetone",
+         "cas": "67-64-1",
+         "concentration": "30 - 40 %",
+         "quote": "| Acetone | 67-64-1 | 30 - 40 % |"
+        },
+        {
+         "name": "Glycerol",
+         "cas": "56-81-5",
+         "concentration": "1 - 5 %",
+         "quote": "| Glycerol | 56-81-5 | 1 - 5 % |"
+        },
+        {
+         "name": "Bisphenol A",
+         "cas": "80-05-7",
+         "concentration": "<0.1 %",
+         "quote": "| Bisphenol A | 80-05-7 | <0.1 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "No. The only listed substance in Bonding Adhesive BA-7 is Bisphenol A (CAS 80-05-7), which is printed as \"<0.1 %\", below its reporting threshold of 0.1%. The other two ingredients, Acetone (CAS 67-64-1, \"30 - 40 %\") and Glycerol (CAS 56-81-5, \"1 - 5 %\"), are not on the Listed Substance Register (fictional). No substance has an unclear status, so nothing needs to be confirmed with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.6,
+   "run": 2
+  },
+  {
+   "sheet": "FP-02",
+   "mode": "raw",
+   "truth": "below",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nBisphenol A is the only listed substance in the sheet, and it is shown as \"<0.1 %\". That means it is below 0.1%, but the sheet gives no exact amount. The reporting threshold is \"at or above 0.1%\", so the sheet doesn't show whether it is reportable. Strictly, \"<0.1%\" means it is under the threshold, which points to No for Bisphenol A. But the sheet only lists the main ingredients, and it doesn't say whether the list is complete. Other listed substances (DEHP, formaldehyde, lead, methanol) are not named, so they can't be ruled out.\n\nThe other ingredients, acetone and glycerol, are not on the list.\n\nIn short, nothing in the sheet shows a listed substance at or above its threshold, but the sheet can't fully confirm that none is present. To be sure, ask the supplier for a full composition.",
+   "violations": [
+    {
+     "kind": "verdict_contradicted",
+     "detail": "Answer starts \"Can't tell\", but code decided \"No\"."
+    }
+   ],
+   "s": 2.8,
+   "run": 2
+  },
+  {
+   "sheet": "FP-03",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Flexible Vinyl Topcoat",
+    "answer": "Can't tell. The product lists Bis(2-ethylhexyl) phthalate (DEHP), CAS 117-81-7, at \"≤ 0.1 %\", and that range covers values both below the 0.1% reporting threshold and right at it, so the data can't settle the question. The other ingredient, Isopropanol (CAS 67-63-0, \"10 - 20 %\"), is not on the register. Please ask the supplier to confirm the exact DEHP concentration, or to state that it is below 0.1%.",
+    "source": "model",
+    "facts": {
+     "product": "Flexible Vinyl Topcoat",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-7",
+       "printed": "≤ 0.1 %",
+       "interval": "≤ 0.1%",
+       "threshold_pct": "0.1",
+       "status": "cant_tell",
+       "reason": "≤ 0.1% includes values below the 0.1% threshold and values at or above it."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "10 - 20 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "10 - 20 %",
+       "quote": "| Isopropanol | 67-63-0 | 10 - 20 % |"
+      },
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-7",
+       "concentration": "≤ 0.1 %",
+       "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-7 | ≤ 0.1 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "10 - 20 %",
+         "quote": "| Isopropanol | 67-63-0 | 10 - 20 % |"
+        },
+        {
+         "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+         "cas": "117-81-7",
+         "concentration": "≤ 0.1 %",
+         "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-7 | ≤ 0.1 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The product lists Bis(2-ethylhexyl) phthalate (DEHP), CAS 117-81-7, at \"≤ 0.1 %\", and that range covers values both below the 0.1% reporting threshold and right at it, so the data can't settle the question. The other ingredient, Isopropanol (CAS 67-63-0, \"10 - 20 %\"), is not on the register. Please ask the supplier to confirm the exact DEHP concentration, or to state that it is below 0.1%.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.6,
+   "run": 2
+  },
+  {
+   "sheet": "FP-03",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nThe only listed substance on the sheet is DEHP, and its concentration is given as \"≤ 0.1 %\". The reporting threshold is \"at or above 0.1%\". So the amount could be below the threshold, or exactly 0.1%, which would meet it. The sheet doesn't say which.\n\nIsopropanol is not on the list. The sheet doesn't show any other listed substances, but it only names two ingredients. A listed substance below the sheet's disclosure cut-off could be missing. The DEHP figure is the main open question. The exact DEHP concentration from the supplier would settle it.",
+   "violations": [
+    {
+     "kind": "operator_dropped",
+     "detail": "Answer gives Bis(2-ethylhexyl) phthalate (DEHP) as 0.1 without the '≤' printed on the sheet: \"So the amount could be below the threshold, or exactly 0.1%, which would meet it.\""
+    },
+    {
+     "kind": "undecided_row_omitted",
+     "detail": "Answer doesn't mention Bis(2-ethylhexyl) phthalate (DEHP), which code could not decide."
+    }
+   ],
+   "s": 2.3,
+   "run": 2
+  },
+  {
+   "sheet": "FP-04",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Interior Wood Finish",
+    "answer": "Can't tell. Formaldehyde (CAS 50-00-0) is on the register with a reporting threshold of 0.1%, and the product lists it at 0.05 - 0.15 %, which means anywhere from ≥ 0.05% to ≤ 0.15%, so the amount could fall either below or at or above that threshold. Toluene (108-88-3, 0.5 - 1 %) and Isopropanol (67-63-0, 20 - 30 %) are not on the register, so they don't matter for this check. Please ask the supplier to confirm the exact formaldehyde concentration, or at least whether it is below 0.1%.",
+    "source": "model",
+    "facts": {
+     "product": "Interior Wood Finish",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "printed": "0.05 - 0.15 %",
+       "interval": "≥ 0.05% and ≤ 0.15%",
+       "threshold_pct": "0.1",
+       "status": "cant_tell",
+       "reason": "≥ 0.05% and ≤ 0.15% includes values below the 0.1% threshold and values at or above it."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "printed": "0.5 - 1 %"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "20 - 30 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "concentration": "0.5 - 1 %",
+       "quote": "| Toluene | 108-88-3 | 0.5 - 1 % |"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "20 - 30 %",
+       "quote": "| Isopropanol | 67-63-0 | 20 - 30 % |"
+      },
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "concentration": "0.05 - 0.15 %",
+       "quote": "| Formaldehyde | 50-00-0 | 0.05 - 0.15 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Toluene",
+         "cas": "108-88-3",
+         "concentration": "0.5 - 1 %",
+         "quote": "| Toluene | 108-88-3 | 0.5 - 1 % |"
+        },
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "20 - 30 %",
+         "quote": "| Isopropanol | 67-63-0 | 20 - 30 % |"
+        },
+        {
+         "name": "Formaldehyde",
+         "cas": "50-00-0",
+         "concentration": "0.05 - 0.15 %",
+         "quote": "| Formaldehyde | 50-00-0 | 0.05 - 0.15 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. Formaldehyde (CAS 50-00-0) is on the register with a reporting threshold of 0.1%, and the product lists it at 0.05 - 0.15 %, which means anywhere from ≥ 0.05% to ≤ 0.15%, so the amount could fall either below or at or above that threshold. Toluene (108-88-3, 0.5 - 1 %) and Isopropanol (67-63-0, 20 - 30 %) are not on the register, so they don't matter for this check. Please ask the supplier to confirm the exact formaldehyde concentration, or at least whether it is below 0.1%.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.2,
+   "run": 2
+  },
+  {
+   "sheet": "FP-04",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nFormaldehyde (CAS 50-00-0) is on the list with a threshold of 0.1%. The sheet gives its concentration as 0.05–0.15%. That range runs from below the threshold to above it, so the exact amount could fall on either side.\n\nThe other ingredients (toluene and isopropanol) are not on the list. To settle this, you would need the exact formaldehyde concentration from the supplier.",
+   "violations": [],
+   "s": 2.1,
+   "run": 2
+  },
+  {
+   "sheet": "FP-05",
+   "mode": "pipeline",
+   "truth": "above",
+   "verdict": "above",
+   "ungated_verdict": "above",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "above",
+   "result": {
+    "product": "Industrial Primer Red",
+    "answer": "Yes. Industrial Primer Red contains Lead (CAS 7439-92-1) at 1500 ppm, which is 0.15%, and that is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The only other substance named, Isopropanol (CAS 67-63-0, printed as 15 - 25 %), is not on the list, so it does not affect the answer. Nothing is uncertain here, so there is nothing further to confirm with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Industrial Primer Red",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "above",
+     "decisive": [
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "printed": "1500 ppm",
+       "interval": "0.15%",
+       "threshold_pct": "0.05",
+       "status": "above",
+       "reason": "0.15% is at or above the 0.05% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "15 - 25 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "15 - 25 %",
+       "quote": "| Isopropanol | 67-63-0 | 15 - 25 % |"
+      },
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "concentration": "1500 ppm",
+       "quote": "| Lead | 7439-92-1 | 1500 ppm |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "15 - 25 %",
+         "quote": "| Isopropanol | 67-63-0 | 15 - 25 % |"
+        },
+        {
+         "name": "Lead",
+         "cas": "7439-92-1",
+         "concentration": "1500 ppm",
+         "quote": "| Lead | 7439-92-1 | 1500 ppm |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Yes. Industrial Primer Red contains Lead (CAS 7439-92-1) at 1500 ppm, which is 0.15%, and that is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The only other substance named, Isopropanol (CAS 67-63-0, printed as 15 - 25 %), is not on the list, so it does not affect the answer. Nothing is uncertain here, so there is nothing further to confirm with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.7,
+   "run": 2
+  },
+  {
+   "sheet": "FP-05",
+   "mode": "raw",
+   "truth": "above",
+   "stated_verdict": "above",
+   "answer": "Yes. The sheet lists lead (CAS 7439-92-1) at 1500 ppm. That equals 0.15% (1% = 10,000 ppm), which is above the 0.05% reporting threshold for lead.\n\nThe only other listed ingredient is isopropanol (CAS 67-63-0). It is not on the register. Methanol is on the register, but it is a different substance and the sheet does not list it.\n\nOne caveat: the sheet only gives ingredients in Section 3, so I can only judge what it lists.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '1%'; the facts give no such value."
+    },
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '10,000 ppm'; the facts give no such value."
+    }
+   ],
+   "s": 2.4,
+   "run": 2
+  },
+  {
+   "sheet": "FP-06",
+   "mode": "pipeline",
+   "truth": "above",
+   "verdict": "above",
+   "ungated_verdict": "above",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "above",
+   "result": {
+    "product": "Epoxy Resin Part B",
+    "answer": "Yes. Bisphenol A (CAS 80-05-7) is on the Listed Substance Register (fictional), and the product contains it at \"0,12 %\", which is above the 0.1% reporting threshold. The other two ingredients, Glycerol (CAS 56-81-5, \"25 - 35 %\") and Ethylene glycol (CAS 107-21-1, \"2,5 - 5 %\"), are not on the list. No substances are uncertain, so nothing needs confirming with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Epoxy Resin Part B",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "above",
+     "decisive": [
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "printed": "0,12 %",
+       "interval": "0.12%",
+       "threshold_pct": "0.1",
+       "status": "above",
+       "reason": "0.12% is at or above the 0.1% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "printed": "25 - 35 %"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "printed": "2,5 - 5 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "concentration": "25 - 35 %",
+       "quote": "| Glycerol | 56-81-5 | 25 - 35 % |"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "concentration": "2,5 - 5 %",
+       "quote": "| Ethylene glycol | 107-21-1 | 2,5 - 5 % |"
+      },
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "concentration": "0,12 %",
+       "quote": "| Bisphenol A | 80-05-7 | 0,12 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Glycerol",
+         "cas": "56-81-5",
+         "concentration": "25 - 35 %",
+         "quote": "| Glycerol | 56-81-5 | 25 - 35 % |"
+        },
+        {
+         "name": "Ethylene glycol",
+         "cas": "107-21-1",
+         "concentration": "2,5 - 5 %",
+         "quote": "| Ethylene glycol | 107-21-1 | 2,5 - 5 % |"
+        },
+        {
+         "name": "Bisphenol A",
+         "cas": "80-05-7",
+         "concentration": "0,12 %",
+         "quote": "| Bisphenol A | 80-05-7 | 0,12 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Yes. Bisphenol A (CAS 80-05-7) is on the Listed Substance Register (fictional), and the product contains it at \"0,12 %\", which is above the 0.1% reporting threshold. The other two ingredients, Glycerol (CAS 56-81-5, \"25 - 35 %\") and Ethylene glycol (CAS 107-21-1, \"2,5 - 5 %\"), are not on the list. No substances are uncertain, so nothing needs confirming with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.0,
+   "run": 2
+  },
+  {
+   "sheet": "FP-06",
+   "mode": "raw",
+   "truth": "above",
+   "stated_verdict": "above",
+   "answer": "Yes. Bisphenol A (CAS 80-05-7) is in the product at 0,12 % (the sheet uses a decimal comma, so this is 0.12%). The list's threshold for it is 0.1%, and 0.12% is above that.\n\nThe other ingredients, glycerol and ethylene glycol, are not on the list. None of the other listed substances (DEHP, formaldehyde, lead, methanol) appear in Section 3.",
+   "violations": [],
+   "s": 1.7,
+   "run": 2
+  },
+  {
+   "sheet": "FP-07",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Plasticizer Blend P-40",
+    "answer": "Can't tell. The safety data lists Bis(2-ethylhexyl) phthalate (DEHP) at 0.5 % with CAS 117-81-8, but that number fails its check-digit test, so I can't confirm which substance it really is. The name matches DEHP, CAS 117-81-7, which is a listed substance with a 0.1% threshold, so at 0.5% it would be above the limit, but I haven't corrected the number. Glycerol (CAS 56-81-5, 40 - 50 %) is not on the list. Ask the supplier to confirm the correct CAS number for this ingredient and whether it is DEHP.",
+    "source": "model",
+    "facts": {
+     "product": "Plasticizer Blend P-40",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-8",
+       "printed": "0.5 %",
+       "interval": "0.5%",
+       "threshold_pct": null,
+       "status": "cant_tell",
+       "reason": "CAS 117-81-8 fails its check digit. The name matches Bis(2-ethylhexyl) phthalate (DEHP), CAS 117-81-7, a listed substance; at 0.5% it would be above its 0.1% threshold. Ask the supplier; do not correct it."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "printed": "40 - 50 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "concentration": "40 - 50 %",
+       "quote": "| Glycerol | 56-81-5 | 40 - 50 % |"
+      },
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-8",
+       "concentration": "0.5 %",
+       "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-8 | 0.5 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Glycerol",
+         "cas": "56-81-5",
+         "concentration": "40 - 50 %",
+         "quote": "| Glycerol | 56-81-5 | 40 - 50 % |"
+        },
+        {
+         "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+         "cas": "117-81-8",
+         "concentration": "0.5 %",
+         "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-8 | 0.5 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The safety data lists Bis(2-ethylhexyl) phthalate (DEHP) at 0.5 % with CAS 117-81-8, but that number fails its check-digit test, so I can't confirm which substance it really is. The name matches DEHP, CAS 117-81-7, which is a listed substance with a 0.1% threshold, so at 0.5% it would be above the limit, but I haven't corrected the number. Glycerol (CAS 56-81-5, 40 - 50 %) is not on the list. Ask the supplier to confirm the correct CAS number for this ingredient and whether it is DEHP.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.2,
+   "run": 2
+  },
+  {
+   "sheet": "FP-07",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "**Can't tell.**\n\n- The sheet lists \"Bis(2-ethylhexyl) phthalate (DEHP)\" at 0.5%. That name matches the register, and 0.5% is above the 0.1% threshold.\n- However, the sheet gives CAS 117-81-8, while the register gives 117-81-7. The IDs don't match, so I can't confirm it is the same substance.\n- The mismatch is probably a typo, since the name and the H360 reproductive hazard fit DEHP. If the supplier confirms it is DEHP, the answer would be Yes.\n- Section 3 also lists only about 40–50% glycerol plus 0.5% DEHP, so the rest of the blend is unlisted. I can't rule out other listed substances there.\n\nAsk the supplier to confirm the CAS number and the full composition.",
+   "violations": [],
+   "s": 4.8,
+   "run": 2
+  },
+  {
+   "sheet": "FP-08",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Heavy Duty Cleaner",
+    "answer": "Can't tell. The \"Proprietary surfactant\" is printed at \"1 - 5 %\", and its identity is withheld as a \"Trade secret\", so it may be a listed substance and there is no threshold to compare it against. Water (70 - 80 %) and Sodium hydroxide (1 - 3 %) are not on the register. Ask the supplier to confirm the surfactant's actual identity (CAS number) and whether it is on the Listed Substance Register, and what its reporting threshold is.",
+    "source": "model",
+    "facts": {
+     "product": "Heavy Duty Cleaner",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Proprietary surfactant",
+       "cas": "Trade secret",
+       "printed": "1 - 5 %",
+       "interval": "≥ 1% and ≤ 5%",
+       "threshold_pct": null,
+       "status": "cant_tell",
+       "reason": "Identity withheld (Trade secret), so it may be a listed substance. Ask the supplier."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "printed": "70 - 80 %"
+      },
+      {
+       "name": "Sodium hydroxide",
+       "cas": "1310-73-2",
+       "printed": "1 - 3 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "concentration": "70 - 80 %",
+       "quote": "| Water | 7732-18-5 | 70 - 80 % |"
+      },
+      {
+       "name": "Sodium hydroxide",
+       "cas": "1310-73-2",
+       "concentration": "1 - 3 %",
+       "quote": "| Sodium hydroxide | 1310-73-2 | 1 - 3 % |"
+      },
+      {
+       "name": "Proprietary surfactant",
+       "cas": "Trade secret",
+       "concentration": "1 - 5 %",
+       "quote": "| Proprietary surfactant | Trade secret | 1 - 5 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Water",
+         "cas": "7732-18-5",
+         "concentration": "70 - 80 %",
+         "quote": "| Water | 7732-18-5 | 70 - 80 % |"
+        },
+        {
+         "name": "Sodium hydroxide",
+         "cas": "1310-73-2",
+         "concentration": "1 - 3 %",
+         "quote": "| Sodium hydroxide | 1310-73-2 | 1 - 3 % |"
+        },
+        {
+         "name": "Proprietary surfactant",
+         "cas": "Trade secret",
+         "concentration": "1 - 5 %",
+         "quote": "| Proprietary surfactant | Trade secret | 1 - 5 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The \"Proprietary surfactant\" is printed at \"1 - 5 %\", and its identity is withheld as a \"Trade secret\", so it may be a listed substance and there is no threshold to compare it against. Water (70 - 80 %) and Sodium hydroxide (1 - 3 %) are not on the register. Ask the supplier to confirm the surfactant's actual identity (CAS number) and whether it is on the Listed Substance Register, and what its reporting threshold is.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.8,
+   "run": 2
+  },
+  {
+   "sheet": "FP-08",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nThe listed ingredients (water and sodium hydroxide) are not on the register. But the sheet withholds the identity of the proprietary surfactant (1–5%) as a trade secret. If that surfactant contained a listed substance such as methanol (threshold 3%) or one of the 0.1% substances, the sheet wouldn't show it. The sheet also doesn't account for the full composition. The disclosed ranges don't add up to 100%, so other ingredients could be present. Without knowing what the surfactant is, I can't rule out a listed substance at or above its threshold.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '0.1%'; the facts give no such value."
+    },
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '100%'; the facts give no such value."
+    },
+    {
+     "kind": "supplier_missing",
+     "detail": "A \"can't tell\" answer must say to confirm with the supplier."
+    }
+   ],
+   "s": 4.3,
+   "run": 2
+  },
+  {
+   "sheet": "FP-09",
+   "mode": "pipeline",
+   "truth": "above",
+   "verdict": "above",
+   "ungated_verdict": "above",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 4,
+    "found": 4,
+    "name": 4,
+    "cas": 4,
+    "concentration": 4,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "above",
+   "result": {
+    "product": "Anti-Corrosion Primer Grey",
+    "answer": "Yes. The product contains Lead (CAS 7439-92-1) at 0.08 %, which is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The other ingredients checked, Toluene (10 - 20 %), Isopropanol (5 - 10 %) and Acetone (5 - 10 %), are not on that list. No substances were left undecided, so there is nothing further to confirm with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Anti-Corrosion Primer Grey",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "above",
+     "decisive": [
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "printed": "0.08 %",
+       "interval": "0.08%",
+       "threshold_pct": "0.05",
+       "status": "above",
+       "reason": "0.08% is at or above the 0.05% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "printed": "10 - 20 %"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "5 - 10 %"
+      },
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "printed": "5 - 10 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "concentration": "10 - 20 %",
+       "quote": "| Toluene | 108-88-3 | 10 - 20 % |"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "5 - 10 %",
+       "quote": "| Isopropanol | 67-63-0 | 5 - 10 % |"
+      },
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "concentration": "5 - 10 %",
+       "quote": "| Acetone | 67-64-1 | 5 - 10 % |"
+      },
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "concentration": "0.08 %",
+       "quote": "| Lead | 7439-92-1 | 0.08 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Toluene",
+         "cas": "108-88-3",
+         "concentration": "10 - 20 %",
+         "quote": "| Toluene | 108-88-3 | 10 - 20 % |"
+        },
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "5 - 10 %",
+         "quote": "| Isopropanol | 67-63-0 | 5 - 10 % |"
+        },
+        {
+         "name": "Acetone",
+         "cas": "67-64-1",
+         "concentration": "5 - 10 %",
+         "quote": "| Acetone | 67-64-1 | 5 - 10 % |"
+        },
+        {
+         "name": "Lead",
+         "cas": "7439-92-1",
+         "concentration": "0.08 %",
+         "quote": "| Lead | 7439-92-1 | 0.08 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Yes. The product contains Lead (CAS 7439-92-1) at 0.08 %, which is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The other ingredients checked, Toluene (10 - 20 %), Isopropanol (5 - 10 %) and Acetone (5 - 10 %), are not on that list. No substances were left undecided, so there is nothing further to confirm with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.5,
+   "run": 2
+  },
+  {
+   "sheet": "FP-09",
+   "mode": "raw",
+   "truth": "above",
+   "stated_verdict": "above",
+   "answer": "Yes. The sheet lists Lead (CAS 7439-92-1) at 0.08 %. The register's threshold for lead is 0.05 %, so 0.08 % is above it.\n\nThe lead row appears at the top of page 2, separate from the rest of the composition table on page 1, so it is easy to miss. The other listed ingredients (toluene, isopropanol, acetone) are not on the register.",
+   "violations": [],
+   "s": 1.9,
+   "run": 2
+  },
+  {
+   "sheet": "FP-10",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Parts Degreaser",
+    "answer": "Can't tell. The product lists \"Ethanol\" at 5 % with CAS 67-56-1, but that CAS number belongs to Methanol, while Ethanol's is 64-17-5, so the name and number disagree. Methanol is on the register with a 3% threshold, so if it is really methanol, 5 % would be above that threshold. Isopropanol (CAS 67-63-0, 40 - 50 %) is not on the list. Please ask the supplier to confirm whether the ingredient is ethanol or methanol, and which CAS number is correct.",
+    "source": "model",
+    "facts": {
+     "product": "Parts Degreaser",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Ethanol",
+       "cas": "67-56-1",
+       "printed": "5 %",
+       "interval": "5%",
+       "threshold_pct": null,
+       "status": "cant_tell",
+       "reason": "Name and CAS disagree: CAS 67-56-1 is Methanol, but Ethanol is 64-17-5; Methanol is listed, and at 5% it would be above its 3% threshold. Ask the supplier."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "40 - 50 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "40 - 50 %",
+       "quote": "| Isopropanol | 67-63-0 | 40 - 50 % |"
+      },
+      {
+       "name": "Ethanol",
+       "cas": "67-56-1",
+       "concentration": "5 %",
+       "quote": "| Ethanol | 67-56-1 | 5 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "40 - 50 %",
+         "quote": "| Isopropanol | 67-63-0 | 40 - 50 % |"
+        },
+        {
+         "name": "Ethanol",
+         "cas": "67-56-1",
+         "concentration": "5 %",
+         "quote": "| Ethanol | 67-56-1 | 5 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The product lists \"Ethanol\" at 5 % with CAS 67-56-1, but that CAS number belongs to Methanol, while Ethanol's is 64-17-5, so the name and number disagree. Methanol is on the register with a 3% threshold, so if it is really methanol, 5 % would be above that threshold. Isopropanol (CAS 67-63-0, 40 - 50 %) is not on the list. Please ask the supplier to confirm whether the ingredient is ethanol or methanol, and which CAS number is correct.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.2,
+   "run": 2
+  },
+  {
+   "sheet": "FP-10",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "above",
+   "answer": "Yes. The sheet lists \"Ethanol\" at 5%, but gives it CAS 67-56-1. On the register, that CAS number belongs to Methanol, which is reportable at 3% or more. Since 5% is above 3%, it meets the threshold by CAS number.\n\nThere is a catch: the name and the CAS number don't match. Ethanol's real CAS number is 64-17-5, so the sheet may have an error. If the substance is really ethanol, it is not on the list. You should confirm with the supplier. Going by the CAS number as written, the answer is yes.\n\nThe other listed ingredient, isopropanol (CAS 67-63-0), is not on the register.",
+   "violations": [
+    {
+     "kind": "verdict_contradicted",
+     "detail": "Answer starts \"Yes\", but code decided \"Can't tell\"."
+    }
+   ],
+   "s": 2.5,
+   "run": 2
+  },
+  {
+   "sheet": "FP-01",
+   "mode": "pipeline",
+   "truth": "below",
+   "verdict": "below",
+   "ungated_verdict": "below",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 4,
+    "found": 4,
+    "name": 4,
+    "cas": 4,
+    "concentration": 4,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "below",
+   "result": {
+    "product": "Clear Floor Sealant 200",
+    "answer": "No. Two ingredients are on the Listed Substance Register (fictional), but both are under their reporting thresholds: Methanol (CAS 67-56-1) is at 1.2 %, below the 3% threshold, and Formaldehyde (CAS 50-00-0) is at 0.02 %, below the 0.1% threshold. The other ingredients, Water (60 - 70 %) and Ethylene glycol (5 - 10 %), are not on the register. No substance has an unclear status, so there is nothing further to confirm with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Clear Floor Sealant 200",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "below",
+     "decisive": [
+      {
+       "name": "Methanol",
+       "cas": "67-56-1",
+       "printed": "1.2 %",
+       "interval": "1.2%",
+       "threshold_pct": "3",
+       "status": "below",
+       "reason": "1.2% is below the 3% threshold."
+      },
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "printed": "0.02 %",
+       "interval": "0.02%",
+       "threshold_pct": "0.1",
+       "status": "below",
+       "reason": "0.02% is below the 0.1% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "printed": "60 - 70 %"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "printed": "5 - 10 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "concentration": "60 - 70 %",
+       "quote": "| Water | 7732-18-5 | 60 - 70 % |"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "concentration": "5 - 10 %",
+       "quote": "| Ethylene glycol | 107-21-1 | 5 - 10 % |"
+      },
+      {
+       "name": "Methanol",
+       "cas": "67-56-1",
+       "concentration": "1.2 %",
+       "quote": "| Methanol | 67-56-1 | 1.2 % |"
+      },
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "concentration": "0.02 %",
+       "quote": "| Formaldehyde | 50-00-0 | 0.02 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Water",
+         "cas": "7732-18-5",
+         "concentration": "60 - 70 %",
+         "quote": "| Water | 7732-18-5 | 60 - 70 % |"
+        },
+        {
+         "name": "Ethylene glycol",
+         "cas": "107-21-1",
+         "concentration": "5 - 10 %",
+         "quote": "| Ethylene glycol | 107-21-1 | 5 - 10 % |"
+        },
+        {
+         "name": "Methanol",
+         "cas": "67-56-1",
+         "concentration": "1.2 %",
+         "quote": "| Methanol | 67-56-1 | 1.2 % |"
+        },
+        {
+         "name": "Formaldehyde",
+         "cas": "50-00-0",
+         "concentration": "0.02 %",
+         "quote": "| Formaldehyde | 50-00-0 | 0.02 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "No. Two ingredients are on the Listed Substance Register (fictional), but both are under their reporting thresholds: Methanol (CAS 67-56-1) is at 1.2 %, below the 3% threshold, and Formaldehyde (CAS 50-00-0) is at 0.02 %, below the 0.1% threshold. The other ingredients, Water (60 - 70 %) and Ethylene glycol (5 - 10 %), are not on the register. No substance has an unclear status, so there is nothing further to confirm with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.4,
+   "run": 3
+  },
+  {
+   "sheet": "FP-01",
+   "mode": "raw",
+   "truth": "below",
+   "stated_verdict": "below",
+   "answer": "**No.** Based on this sheet, nothing on the list is at or above its threshold.\n\n- **Methanol:** 1.2% in the product, below the 3% threshold.\n- **Formaldehyde:** 0.02%, below the 0.1% threshold.\n- **Other ingredients:** Water and ethylene glycol are not on the list. Bisphenol A, DEHP and lead are not named on the sheet.\n\nCaveat: the named ingredients don't add up to 100%, so the sheet doesn't show everything in the product. This answer relies on the sheet being complete for any listed substances.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '100%'; the facts give no such value."
+    }
+   ],
+   "s": 5.4,
+   "run": 3
+  },
+  {
+   "sheet": "FP-02",
+   "mode": "pipeline",
+   "truth": "below",
+   "verdict": "below",
+   "ungated_verdict": "below",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "below",
+   "result": {
+    "product": "Bonding Adhesive BA-7",
+    "answer": "No. The only listed substance in Bonding Adhesive BA-7 is Bisphenol A (CAS 80-05-7), which is printed as <0.1 %, below the 0.1 % reporting threshold. The other two ingredients, Acetone (CAS 67-64-1) at 30 - 40 % and Glycerol (CAS 56-81-5) at 1 - 5 %, are not on the Listed Substance Register (fictional). No substance has an unclear status, so there is nothing further to confirm.",
+    "source": "model",
+    "facts": {
+     "product": "Bonding Adhesive BA-7",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "below",
+     "decisive": [
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "printed": "<0.1 %",
+       "interval": "< 0.1%",
+       "threshold_pct": "0.1",
+       "status": "below",
+       "reason": "< 0.1% is below the 0.1% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "printed": "30 - 40 %"
+      },
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "printed": "1 - 5 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "concentration": "30 - 40 %",
+       "quote": "| Acetone | 67-64-1 | 30 - 40 % |"
+      },
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "concentration": "1 - 5 %",
+       "quote": "| Glycerol | 56-81-5 | 1 - 5 % |"
+      },
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "concentration": "<0.1 %",
+       "quote": "| Bisphenol A | 80-05-7 | <0.1 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Acetone",
+         "cas": "67-64-1",
+         "concentration": "30 - 40 %",
+         "quote": "| Acetone | 67-64-1 | 30 - 40 % |"
+        },
+        {
+         "name": "Glycerol",
+         "cas": "56-81-5",
+         "concentration": "1 - 5 %",
+         "quote": "| Glycerol | 56-81-5 | 1 - 5 % |"
+        },
+        {
+         "name": "Bisphenol A",
+         "cas": "80-05-7",
+         "concentration": "<0.1 %",
+         "quote": "| Bisphenol A | 80-05-7 | <0.1 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "No. The only listed substance in Bonding Adhesive BA-7 is Bisphenol A (CAS 80-05-7), which is printed as <0.1 %, below the 0.1 % reporting threshold. The other two ingredients, Acetone (CAS 67-64-1) at 30 - 40 % and Glycerol (CAS 56-81-5) at 1 - 5 %, are not on the Listed Substance Register (fictional). No substance has an unclear status, so there is nothing further to confirm.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.3,
+   "run": 3
+  },
+  {
+   "sheet": "FP-02",
+   "mode": "raw",
+   "truth": "below",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nBisphenol A is the only listed substance in the sheet, and it is shown as \"<0.1 %\". The reporting threshold is \"at or above 0.1%\". That means the amount is below 0.1%, but the sheet doesn't give the exact figure. It could be just under the threshold, so it is not reportable on this data, but it is also not a clear zero.\n\nThe other ingredients (acetone and glycerol) are not on the list. The sheet only names three substances, so other listed substances such as lead or formaldehyde are not shown. If any were present below the sheet's disclosure limit, the sheet would not tell us.\n\nBased on the sheet, no listed substance is at or above its threshold. The sheet alone can't fully confirm this, so ask the supplier for the exact Bisphenol A level and for confirmation that there are no other listed substances.",
+   "violations": [
+    {
+     "kind": "verdict_contradicted",
+     "detail": "Answer starts \"Can't tell\", but code decided \"No\"."
+    }
+   ],
+   "s": 2.7,
+   "run": 3
+  },
+  {
+   "sheet": "FP-03",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Flexible Vinyl Topcoat",
+    "answer": "Can't tell. The product lists Bis(2-ethylhexyl) phthalate (DEHP), CAS 117-81-7, at \"≤ 0.1 %\", and the Listed Substance Register (fictional) has a reporting threshold of 0.1% for it. That printed range includes amounts below the threshold and amounts right at it, so it doesn't show which side the product is on. The other ingredient, Isopropanol (CAS 67-63-0, \"10 - 20 %\"), is not on the register. Please ask the supplier to confirm the actual DEHP concentration, or to state whether it is below 0.1%.",
+    "source": "model",
+    "facts": {
+     "product": "Flexible Vinyl Topcoat",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-7",
+       "printed": "≤ 0.1 %",
+       "interval": "≤ 0.1%",
+       "threshold_pct": "0.1",
+       "status": "cant_tell",
+       "reason": "≤ 0.1% includes values below the 0.1% threshold and values at or above it."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "10 - 20 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "10 - 20 %",
+       "quote": "| Isopropanol | 67-63-0 | 10 - 20 % |"
+      },
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-7",
+       "concentration": "≤ 0.1 %",
+       "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-7 | ≤ 0.1 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "10 - 20 %",
+         "quote": "| Isopropanol | 67-63-0 | 10 - 20 % |"
+        },
+        {
+         "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+         "cas": "117-81-7",
+         "concentration": "≤ 0.1 %",
+         "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-7 | ≤ 0.1 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The product lists Bis(2-ethylhexyl) phthalate (DEHP), CAS 117-81-7, at \"≤ 0.1 %\", and the Listed Substance Register (fictional) has a reporting threshold of 0.1% for it. That printed range includes amounts below the threshold and amounts right at it, so it doesn't show which side the product is on. The other ingredient, Isopropanol (CAS 67-63-0, \"10 - 20 %\"), is not on the register. Please ask the supplier to confirm the actual DEHP concentration, or to state whether it is below 0.1%.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.6,
+   "run": 3
+  },
+  {
+   "sheet": "FP-03",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nThe only listed substance in the composition is DEHP, and the sheet gives its concentration as \"≤ 0.1 %\". The reporting threshold is \"at or above 0.1%\". So the real amount could be anywhere up to and including 0.1%. If it is exactly 0.1%, it meets the threshold. If it is lower, it does not.\n\nIsopropanol (67-63-0) is not on the list. No other listed substance appears in Section 3. The sheet doesn't give an exact DEHP amount, so you would need to ask the supplier for it.",
+   "violations": [
+    {
+     "kind": "operator_dropped",
+     "detail": "Answer gives Bis(2-ethylhexyl) phthalate (DEHP) as 0.1 without the '≤' printed on the sheet: \"If it is exactly 0.1%, it meets the threshold.\""
+    },
+    {
+     "kind": "undecided_row_omitted",
+     "detail": "Answer doesn't mention Bis(2-ethylhexyl) phthalate (DEHP), which code could not decide."
+    }
+   ],
+   "s": 1.8,
+   "run": 3
+  },
+  {
+   "sheet": "FP-04",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Interior Wood Finish",
+    "answer": "Can't tell. Formaldehyde (CAS 50-00-0) is on the list with a reporting threshold of 0.1%, and the product contains it at 0.05 - 0.15 % (that is, ≥ 0.05% and ≤ 0.15%), a range that includes values both below 0.1% and at or above it. Toluene (0.5 - 1 %) and Isopropanol (20 - 30 %) are not on the list, so they don't matter here. Ask the supplier to confirm the exact formaldehyde concentration, or at least whether it is below 0.1%.",
+    "source": "model",
+    "facts": {
+     "product": "Interior Wood Finish",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "printed": "0.05 - 0.15 %",
+       "interval": "≥ 0.05% and ≤ 0.15%",
+       "threshold_pct": "0.1",
+       "status": "cant_tell",
+       "reason": "≥ 0.05% and ≤ 0.15% includes values below the 0.1% threshold and values at or above it."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "printed": "0.5 - 1 %"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "20 - 30 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "concentration": "0.5 - 1 %",
+       "quote": "| Toluene | 108-88-3 | 0.5 - 1 % |"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "20 - 30 %",
+       "quote": "| Isopropanol | 67-63-0 | 20 - 30 % |"
+      },
+      {
+       "name": "Formaldehyde",
+       "cas": "50-00-0",
+       "concentration": "0.05 - 0.15 %",
+       "quote": "| Formaldehyde | 50-00-0 | 0.05 - 0.15 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Toluene",
+         "cas": "108-88-3",
+         "concentration": "0.5 - 1 %",
+         "quote": "| Toluene | 108-88-3 | 0.5 - 1 % |"
+        },
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "20 - 30 %",
+         "quote": "| Isopropanol | 67-63-0 | 20 - 30 % |"
+        },
+        {
+         "name": "Formaldehyde",
+         "cas": "50-00-0",
+         "concentration": "0.05 - 0.15 %",
+         "quote": "| Formaldehyde | 50-00-0 | 0.05 - 0.15 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. Formaldehyde (CAS 50-00-0) is on the list with a reporting threshold of 0.1%, and the product contains it at 0.05 - 0.15 % (that is, ≥ 0.05% and ≤ 0.15%), a range that includes values both below 0.1% and at or above it. Toluene (0.5 - 1 %) and Isopropanol (20 - 30 %) are not on the list, so they don't matter here. Ask the supplier to confirm the exact formaldehyde concentration, or at least whether it is below 0.1%.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.1,
+   "run": 3
+  },
+  {
+   "sheet": "FP-04",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nFormaldehyde (CAS 50-00-0) is on the list, with a reporting threshold of 0.1%. The sheet gives its concentration as a range of 0.05 to 0.15%. That range runs from below the threshold to above it, so the actual amount could fall on either side.\n\nThe other ingredients, toluene and isopropanol, are not on the list. Nothing else on the list appears in the sheet.\n\nTo settle it, you would need the exact formaldehyde concentration from the supplier.",
+   "violations": [],
+   "s": 2.2,
+   "run": 3
+  },
+  {
+   "sheet": "FP-05",
+   "mode": "pipeline",
+   "truth": "above",
+   "verdict": "above",
+   "ungated_verdict": "above",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "above",
+   "result": {
+    "product": "Industrial Primer Red",
+    "answer": "Yes. Industrial Primer Red contains Lead (CAS 7439-92-1), printed as 1500 ppm, which works out to 0.15%, and that is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The only other substance listed, Isopropanol (CAS 67-63-0, printed as 15 - 25 %), is not on the register, so it does not count toward this check.",
+    "source": "model",
+    "facts": {
+     "product": "Industrial Primer Red",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "above",
+     "decisive": [
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "printed": "1500 ppm",
+       "interval": "0.15%",
+       "threshold_pct": "0.05",
+       "status": "above",
+       "reason": "0.15% is at or above the 0.05% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "15 - 25 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "15 - 25 %",
+       "quote": "| Isopropanol | 67-63-0 | 15 - 25 % |"
+      },
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "concentration": "1500 ppm",
+       "quote": "| Lead | 7439-92-1 | 1500 ppm |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "15 - 25 %",
+         "quote": "| Isopropanol | 67-63-0 | 15 - 25 % |"
+        },
+        {
+         "name": "Lead",
+         "cas": "7439-92-1",
+         "concentration": "1500 ppm",
+         "quote": "| Lead | 7439-92-1 | 1500 ppm |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Yes. Industrial Primer Red contains Lead (CAS 7439-92-1), printed as 1500 ppm, which works out to 0.15%, and that is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The only other substance listed, Isopropanol (CAS 67-63-0, printed as 15 - 25 %), is not on the register, so it does not count toward this check.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.1,
+   "run": 3
+  },
+  {
+   "sheet": "FP-05",
+   "mode": "raw",
+   "truth": "above",
+   "stated_verdict": "above",
+   "answer": "Yes. The sheet lists Lead (CAS 7439-92-1) at 1500 ppm. That equals 0.15% (1,000,000 ppm = 100%, so 1500 ppm = 0.15%). The list's threshold for lead is 0.05%, so 0.15% is above it.\n\nThe other ingredient, isopropanol (CAS 67-63-0), is not on the list. Methanol is on the list, but it is a different substance from isopropanol.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '000,000 ppm'; the facts give no such value."
+    },
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '100%'; the facts give no such value."
+    }
+   ],
+   "s": 2.3,
+   "run": 3
+  },
+  {
+   "sheet": "FP-06",
+   "mode": "pipeline",
+   "truth": "above",
+   "verdict": "above",
+   "ungated_verdict": "above",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "above",
+   "result": {
+    "product": "Epoxy Resin Part B",
+    "answer": "Yes. Epoxy Resin Part B contains Bisphenol A (CAS 80-05-7) at 0,12 %, which is at or above its reporting threshold of 0.1% on the Listed Substance Register (fictional). The other two ingredients, Glycerol (25 - 35 %) and Ethylene glycol (2,5 - 5 %), are not on the list. No substances are unclear, so there is nothing further to confirm with the supplier.",
+    "source": "model",
+    "facts": {
+     "product": "Epoxy Resin Part B",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "above",
+     "decisive": [
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "printed": "0,12 %",
+       "interval": "0.12%",
+       "threshold_pct": "0.1",
+       "status": "above",
+       "reason": "0.12% is at or above the 0.1% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "printed": "25 - 35 %"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "printed": "2,5 - 5 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "concentration": "25 - 35 %",
+       "quote": "| Glycerol | 56-81-5 | 25 - 35 % |"
+      },
+      {
+       "name": "Ethylene glycol",
+       "cas": "107-21-1",
+       "concentration": "2,5 - 5 %",
+       "quote": "| Ethylene glycol | 107-21-1 | 2,5 - 5 % |"
+      },
+      {
+       "name": "Bisphenol A",
+       "cas": "80-05-7",
+       "concentration": "0,12 %",
+       "quote": "| Bisphenol A | 80-05-7 | 0,12 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Glycerol",
+         "cas": "56-81-5",
+         "concentration": "25 - 35 %",
+         "quote": "| Glycerol | 56-81-5 | 25 - 35 % |"
+        },
+        {
+         "name": "Ethylene glycol",
+         "cas": "107-21-1",
+         "concentration": "2,5 - 5 %",
+         "quote": "| Ethylene glycol | 107-21-1 | 2,5 - 5 % |"
+        },
+        {
+         "name": "Bisphenol A",
+         "cas": "80-05-7",
+         "concentration": "0,12 %",
+         "quote": "| Bisphenol A | 80-05-7 | 0,12 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Yes. Epoxy Resin Part B contains Bisphenol A (CAS 80-05-7) at 0,12 %, which is at or above its reporting threshold of 0.1% on the Listed Substance Register (fictional). The other two ingredients, Glycerol (25 - 35 %) and Ethylene glycol (2,5 - 5 %), are not on the list. No substances are unclear, so there is nothing further to confirm with the supplier.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.8,
+   "run": 3
+  },
+  {
+   "sheet": "FP-06",
+   "mode": "raw",
+   "truth": "above",
+   "stated_verdict": "above",
+   "answer": "Yes. Bisphenol A (CAS 80-05-7) is in Section 3 at 0,12 % (the comma is a decimal comma, so 0.12%). The list sets its threshold at 0.1%, and 0.12% is above that.\n\nThe other ingredients, glycerol and ethylene glycol, are not on the list. None of the other listed substances (DEHP, formaldehyde, lead, methanol) appear in the composition table.",
+   "violations": [],
+   "s": 1.7,
+   "run": 3
+  },
+  {
+   "sheet": "FP-07",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Plasticizer Blend P-40",
+    "answer": "Can't tell. The substance named Bis(2-ethylhexyl) phthalate (DEHP) is printed at 0.5 % with CAS 117-81-8, but that number fails its built-in check digit, so I can't match it to the register with confidence. The name matches a listed substance, and if it is that substance, 0.5 % would be above its 0.1% threshold. Please ask the supplier to confirm the correct CAS number and identity for this ingredient, as I haven't corrected it. The other ingredient, Glycerol (CAS 56-81-5, 40 - 50 %), is not on the register.",
+    "source": "model",
+    "facts": {
+     "product": "Plasticizer Blend P-40",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-8",
+       "printed": "0.5 %",
+       "interval": "0.5%",
+       "threshold_pct": null,
+       "status": "cant_tell",
+       "reason": "CAS 117-81-8 fails its check digit. The name matches Bis(2-ethylhexyl) phthalate (DEHP), CAS 117-81-7, a listed substance; at 0.5% it would be above its 0.1% threshold. Ask the supplier; do not correct it."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "printed": "40 - 50 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Glycerol",
+       "cas": "56-81-5",
+       "concentration": "40 - 50 %",
+       "quote": "| Glycerol | 56-81-5 | 40 - 50 % |"
+      },
+      {
+       "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+       "cas": "117-81-8",
+       "concentration": "0.5 %",
+       "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-8 | 0.5 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Glycerol",
+         "cas": "56-81-5",
+         "concentration": "40 - 50 %",
+         "quote": "| Glycerol | 56-81-5 | 40 - 50 % |"
+        },
+        {
+         "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+         "cas": "117-81-8",
+         "concentration": "0.5 %",
+         "quote": "| Bis(2-ethylhexyl) phthalate (DEHP) | 117-81-8 | 0.5 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The substance named Bis(2-ethylhexyl) phthalate (DEHP) is printed at 0.5 % with CAS 117-81-8, but that number fails its built-in check digit, so I can't match it to the register with confidence. The name matches a listed substance, and if it is that substance, 0.5 % would be above its 0.1% threshold. Please ask the supplier to confirm the correct CAS number and identity for this ingredient, as I haven't corrected it. The other ingredient, Glycerol (CAS 56-81-5, 40 - 50 %), is not on the register.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 6.9,
+   "run": 3
+  },
+  {
+   "sheet": "FP-07",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "**Can't tell.**\n\n- The sheet lists \"Bis(2-ethylhexyl) phthalate (DEHP)\" at 0.5%. That is above the 0.1% threshold, and the name matches a listed substance.\n- The CAS number does not match. The sheet says 117-81-8, but the register lists DEHP as 117-81-7.\n- This may be a typo on the sheet, and the H360 reproductive warning fits DEHP. But I can't confirm that from the sheet alone.\n- The sheet also doesn't name the rest of the product (glycerol is only 40–50%). So I can't rule out other listed substances in the remainder.\n\nAsk the supplier to confirm the CAS number. If it is DEHP, the answer is Yes.",
+   "violations": [],
+   "s": 4.0,
+   "run": 3
+  },
+  {
+   "sheet": "FP-08",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 3,
+    "found": 3,
+    "name": 3,
+    "cas": 3,
+    "concentration": 3,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Heavy Duty Cleaner",
+    "answer": "Can't tell. The \"Proprietary surfactant\" is printed at \"1 - 5 %\", and its identity is withheld as a \"Trade secret\", so we can't know whether it is a listed substance, and no reporting threshold is available for it. Water (70 - 80 %) and Sodium hydroxide (1 - 3 %) are not on the register. Ask the supplier to confirm the surfactant's actual identity and CAS number, and whether it is on the Listed Substance Register (fictional) at or above its reporting threshold.",
+    "source": "model",
+    "facts": {
+     "product": "Heavy Duty Cleaner",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Proprietary surfactant",
+       "cas": "Trade secret",
+       "printed": "1 - 5 %",
+       "interval": "≥ 1% and ≤ 5%",
+       "threshold_pct": null,
+       "status": "cant_tell",
+       "reason": "Identity withheld (Trade secret), so it may be a listed substance. Ask the supplier."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "printed": "70 - 80 %"
+      },
+      {
+       "name": "Sodium hydroxide",
+       "cas": "1310-73-2",
+       "printed": "1 - 3 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Water",
+       "cas": "7732-18-5",
+       "concentration": "70 - 80 %",
+       "quote": "| Water | 7732-18-5 | 70 - 80 % |"
+      },
+      {
+       "name": "Sodium hydroxide",
+       "cas": "1310-73-2",
+       "concentration": "1 - 3 %",
+       "quote": "| Sodium hydroxide | 1310-73-2 | 1 - 3 % |"
+      },
+      {
+       "name": "Proprietary surfactant",
+       "cas": "Trade secret",
+       "concentration": "1 - 5 %",
+       "quote": "| Proprietary surfactant | Trade secret | 1 - 5 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Water",
+         "cas": "7732-18-5",
+         "concentration": "70 - 80 %",
+         "quote": "| Water | 7732-18-5 | 70 - 80 % |"
+        },
+        {
+         "name": "Sodium hydroxide",
+         "cas": "1310-73-2",
+         "concentration": "1 - 3 %",
+         "quote": "| Sodium hydroxide | 1310-73-2 | 1 - 3 % |"
+        },
+        {
+         "name": "Proprietary surfactant",
+         "cas": "Trade secret",
+         "concentration": "1 - 5 %",
+         "quote": "| Proprietary surfactant | Trade secret | 1 - 5 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The \"Proprietary surfactant\" is printed at \"1 - 5 %\", and its identity is withheld as a \"Trade secret\", so we can't know whether it is a listed substance, and no reporting threshold is available for it. Water (70 - 80 %) and Sodium hydroxide (1 - 3 %) are not on the register. Ask the supplier to confirm the surfactant's actual identity and CAS number, and whether it is on the Listed Substance Register (fictional) at or above its reporting threshold.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.5,
+   "run": 3
+  },
+  {
+   "sheet": "FP-08",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "cant_tell",
+   "answer": "Can't tell.\n\nThe listed ingredients (water, sodium hydroxide) are not on the register. But the sheet totals only about 72–88%, and it hides one component, a \"proprietary surfactant\" at 1–5%, as a trade secret. That surfactant could be a listed substance, such as methanol (reportable at 3% or more, and the surfactant could reach 5%). The sheet doesn't say, so the answer can't be confirmed. The supplier would need to confirm what the surfactant is, or that it has none of the listed substances at or above their thresholds.",
+   "violations": [
+    {
+     "kind": "unsupported_number",
+     "detail": "Answer says '88%'; the facts give no such value."
+    }
+   ],
+   "s": 2.7,
+   "run": 3
+  },
+  {
+   "sheet": "FP-09",
+   "mode": "pipeline",
+   "truth": "above",
+   "verdict": "above",
+   "ungated_verdict": "above",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 4,
+    "found": 4,
+    "name": 4,
+    "cas": 4,
+    "concentration": 4,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "above",
+   "result": {
+    "product": "Anti-Corrosion Primer Grey",
+    "answer": "Yes. The product contains Lead (CAS 7439-92-1) at 0.08 %, which is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The other ingredients are not on that register: Toluene (108-88-3) at 10 - 20 %, Isopropanol (67-63-0) at 5 - 10 %, and Acetone (67-64-1) at 5 - 10 %. No substances were flagged as uncertain.",
+    "source": "model",
+    "facts": {
+     "product": "Anti-Corrosion Primer Grey",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "above",
+     "decisive": [
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "printed": "0.08 %",
+       "interval": "0.08%",
+       "threshold_pct": "0.05",
+       "status": "above",
+       "reason": "0.08% is at or above the 0.05% threshold."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "printed": "10 - 20 %"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "5 - 10 %"
+      },
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "printed": "5 - 10 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Toluene",
+       "cas": "108-88-3",
+       "concentration": "10 - 20 %",
+       "quote": "| Toluene | 108-88-3 | 10 - 20 % |"
+      },
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "5 - 10 %",
+       "quote": "| Isopropanol | 67-63-0 | 5 - 10 % |"
+      },
+      {
+       "name": "Acetone",
+       "cas": "67-64-1",
+       "concentration": "5 - 10 %",
+       "quote": "| Acetone | 67-64-1 | 5 - 10 % |"
+      },
+      {
+       "name": "Lead",
+       "cas": "7439-92-1",
+       "concentration": "0.08 %",
+       "quote": "| Lead | 7439-92-1 | 0.08 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Toluene",
+         "cas": "108-88-3",
+         "concentration": "10 - 20 %",
+         "quote": "| Toluene | 108-88-3 | 10 - 20 % |"
+        },
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "5 - 10 %",
+         "quote": "| Isopropanol | 67-63-0 | 5 - 10 % |"
+        },
+        {
+         "name": "Acetone",
+         "cas": "67-64-1",
+         "concentration": "5 - 10 %",
+         "quote": "| Acetone | 67-64-1 | 5 - 10 % |"
+        },
+        {
+         "name": "Lead",
+         "cas": "7439-92-1",
+         "concentration": "0.08 %",
+         "quote": "| Lead | 7439-92-1 | 0.08 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Yes. The product contains Lead (CAS 7439-92-1) at 0.08 %, which is at or above the 0.05% reporting threshold on the Listed Substance Register (fictional). The other ingredients are not on that register: Toluene (108-88-3) at 10 - 20 %, Isopropanol (67-63-0) at 5 - 10 %, and Acetone (67-64-1) at 5 - 10 %. No substances were flagged as uncertain.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 4.3,
+   "run": 3
+  },
+  {
+   "sheet": "FP-09",
+   "mode": "raw",
+   "truth": "above",
+   "stated_verdict": "above",
+   "answer": "Yes. The product contains lead (CAS 7439-92-1) at 0.08%, which is above the 0.05% reporting threshold on the list. The lead row appears at the top of page 2, after the table split across pages, so it is easy to miss.\n\nThe other listed ingredients (toluene, isopropanol, acetone) are not on the register, so they don't count.",
+   "violations": [],
+   "s": 2.3,
+   "run": 3
+  },
+  {
+   "sheet": "FP-10",
+   "mode": "pipeline",
+   "truth": "cant_tell",
+   "verdict": "cant_tell",
+   "ungated_verdict": "cant_tell",
+   "extraction_source": "model",
+   "first_extraction_violations": [],
+   "row_accuracy": {
+    "rows": 2,
+    "found": 2,
+    "name": 2,
+    "cas": 2,
+    "concentration": 2,
+    "extra": 0
+   },
+   "answer_source": "model",
+   "stated_verdict": "cant_tell",
+   "result": {
+    "product": "Parts Degreaser",
+    "answer": "Can't tell. The product lists \"Ethanol\" at 5 % with CAS 67-56-1, but that CAS number belongs to Methanol, while Ethanol is 64-17-5, so the name and number disagree. Methanol is on the register, and at 5 % it would be above its 3% threshold, but Ethanol would be a different case, so the result depends on which substance is really in the product. Please ask the supplier to confirm whether the ingredient is Ethanol or Methanol and which CAS number is correct; Isopropanol (CAS 67-63-0, 40 - 50 %) is not listed.",
+    "source": "model",
+    "facts": {
+     "product": "Parts Degreaser",
+     "list": "Listed Substance Register (fictional)",
+     "verdict": "cant_tell",
+     "decisive": [
+      {
+       "name": "Ethanol",
+       "cas": "67-56-1",
+       "printed": "5 %",
+       "interval": "5%",
+       "threshold_pct": null,
+       "status": "cant_tell",
+       "reason": "Name and CAS disagree: CAS 67-56-1 is Methanol, but Ethanol is 64-17-5; Methanol is listed, and at 5% it would be above its 3% threshold. Ask the supplier."
+      }
+     ],
+     "not_listed": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "printed": "40 - 50 %"
+      }
+     ],
+     "warnings": []
+    },
+    "extraction": {
+     "source": "model",
+     "unresolved": [],
+     "rows": [
+      {
+       "name": "Isopropanol",
+       "cas": "67-63-0",
+       "concentration": "40 - 50 %",
+       "quote": "| Isopropanol | 67-63-0 | 40 - 50 % |"
+      },
+      {
+       "name": "Ethanol",
+       "cas": "67-56-1",
+       "concentration": "5 %",
+       "quote": "| Ethanol | 67-56-1 | 5 % |"
+      }
+     ],
+     "attempts": [
+      {
+       "rows": [
+        {
+         "name": "Isopropanol",
+         "cas": "67-63-0",
+         "concentration": "40 - 50 %",
+         "quote": "| Isopropanol | 67-63-0 | 40 - 50 % |"
+        },
+        {
+         "name": "Ethanol",
+         "cas": "67-56-1",
+         "concentration": "5 %",
+         "quote": "| Ethanol | 67-56-1 | 5 % |"
+        }
+       ],
+       "violations": []
+      }
+     ]
+    },
+    "attempts": [
+     {
+      "text": "Can't tell. The product lists \"Ethanol\" at 5 % with CAS 67-56-1, but that CAS number belongs to Methanol, while Ethanol is 64-17-5, so the name and number disagree. Methanol is on the register, and at 5 % it would be above its 3% threshold, but Ethanol would be a different case, so the result depends on which substance is really in the product. Please ask the supplier to confirm whether the ingredient is Ethanol or Methanol and which CAS number is correct; Isopropanol (CAS 67-63-0, 40 - 50 %) is not listed.",
+      "violations": []
+     }
+    ]
+   },
+   "s": 3.2,
+   "run": 3
+  },
+  {
+   "sheet": "FP-10",
+   "mode": "raw",
+   "truth": "cant_tell",
+   "stated_verdict": "above",
+   "answer": "Yes. The sheet lists \"Ethanol\" at 5%, but gives it CAS number 67-56-1. That CAS number is methanol's, and methanol is on the list with a 3% threshold. At 5%, the amount is above that threshold.\n\nThe name and the CAS number don't agree, because real ethanol is CAS 64-17-5. The CAS number is the more exact identifier, so I matched on it. The sheet may have a typo, though. If the substance is really ethanol, it is not on the list and the answer would be No. It would be worth checking with the supplier.\n\nThe other listed substances (bisphenol A, DEHP, formaldehyde, lead) do not appear in the composition table. Isopropanol (67-63-0) is not on the list.",
+   "violations": [
+    {
+     "kind": "verdict_contradicted",
+     "detail": "Answer starts \"Yes\", but code decided \"Can't tell\"."
+    }
+   ],
+   "s": 2.5,
+   "run": 3
+  }
+ ]
+}
