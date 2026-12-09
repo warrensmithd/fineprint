@@ -23,6 +23,7 @@ Use only the facts inside <facts>. Rules:
 - Copy every concentration as printed, keeping <, ≤, >, ≥ and both ends of a range. Never convert, round or correct a number.
 - Never correct a CAS number. Name every substance whose status is cant_tell and say why.
 - If the verdict is cant_tell, say what to confirm with the supplier.
+- If there is a warning, mention it in one sentence, using only the numbers it gives.
 - Four sentences or fewer. Plain words."""
 
 RAW_SYSTEM = ("Answer the question using the safety data sheet inside <sheet> and the reporting list inside <list>. "
@@ -41,8 +42,8 @@ def product_name(text: str) -> str:
 
 
 def question(product: str) -> str:
-    return (f"Does \"{product}\" contain any substance on the {LIST_NAME} at or above its reporting threshold? "
-            "Start with Yes, No or Can't tell, then explain.")
+    return (f"Does section 3 of the safety data sheet for \"{product}\" show any substance on the {LIST_NAME} "
+            "at or above its reporting threshold? Start with Yes, No or Can't tell, then explain.")
 
 
 def packet_for(text: str, v: compute.Verdict) -> dict:
@@ -55,6 +56,7 @@ def packet_for(text: str, v: compute.Verdict) -> dict:
     thresholds = [{"name": s.name, "cas": s.cas, "threshold_pct": str(s.threshold)} for s in listed().values()]
     return {"product": product_name(text), "list": LIST_NAME, "list_thresholds": thresholds,
             "verdict": v.verdict, "decisive": decisive,
+            "disclosed_total_pct": {"low": v.disclosed[0], "high": v.disclosed[1]} if v.disclosed else None,
             "not_listed": [{"name": r.name, "cas": r.cas, "printed": r.concentration}
                            for r in v.rows if r.status == "not_listed"], "warnings": v.warnings}
 
@@ -71,6 +73,7 @@ def render_facts(p: dict) -> str:
         out.append("Confirm the composition with the supplier.")
     if p["verdict"] == "below" and not p["decisive"]:
         out.append("No substance on the list appears in section 3.")
+    out += p.get("warnings") or []
     return " ".join(out)
 
 

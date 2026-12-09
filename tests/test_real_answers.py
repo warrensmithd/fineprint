@@ -54,3 +54,12 @@ def test_computed_totals_stay_blocked():
     a = ("No. Methanol: 1.2% in the product, below the 3% threshold. Formaldehyde: 0.02%, below the 0.1% threshold. "
          "One caveat: the ingredients in Section 3 add up to only about 66–81%.")
     assert kinds("FP-01", a) == {"unsupported_number"}
+
+
+def test_disclosed_total_is_a_fact_but_rounding_it_is_not():
+    # The model noticed first that section 3 names only part of the product; code now computes the gap.
+    p = packet("FP-08")
+    assert p["disclosed_total_pct"] == {"low": "72", "high": "88"}
+    assert agate.check("Can't tell. The surfactant (Trade secret) is withheld, and the named ingredients add up to "
+                       "at most 88%. Ask the supplier.", p).passed
+    assert "unsupported_number" in kinds("FP-01", "No. Methanol is 1.2%, below 3%. The named ingredients add up to about 81%.")

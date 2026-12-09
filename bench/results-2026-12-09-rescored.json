@@ -3313,12 +3313,7 @@
    "truth": "cant_tell",
    "stated_verdict": "cant_tell",
    "answer": "Can't tell.\n\nThe listed ingredients (water, sodium hydroxide) are not on the register. But the sheet totals only about 72–88%, and it hides one component, a \"proprietary surfactant\" at 1–5%, as a trade secret. That surfactant could be a listed substance, such as methanol (reportable at 3% or more, and the surfactant could reach 5%). The sheet doesn't say, so the answer can't be confirmed. The supplier would need to confirm what the surfactant is, or that it has none of the listed substances at or above their thresholds.",
-   "violations": [
-    {
-     "kind": "unsupported_number",
-     "detail": "Answer says '88%'; the facts give no such value."
-    }
-   ],
+   "violations": [],
    "s": 2.7,
    "run": 3
   },

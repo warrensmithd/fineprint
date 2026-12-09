@@ -34,9 +34,11 @@ class Verdict:
     verdict: str
     rows: list[RowResult]
     warnings: list[str] = field(default_factory=list)
+    disclosed: tuple[str, str] | None = None  # the named ingredients' total, low to high, in %
 
     def to_dict(self) -> dict:
-        return {"verdict": self.verdict, "rows": [asdict(r) for r in self.rows], "warnings": self.warnings}
+        return {"verdict": self.verdict, "rows": [asdict(r) for r in self.rows], "warnings": self.warnings,
+                "disclosed": self.disclosed}
 
 
 def _would(q, lst) -> str:
@@ -91,14 +93,21 @@ def judge(rows: list[Row], unresolved: list[str] | None = None) -> Verdict:
         results.append(RowResult(name="(not extracted)", cas="", concentration="", status="cant_tell",
                                  reason=f"Not extracted reliably, so it can't be checked: {u}"))
     warnings = []
-    lows = Decimal(0)
+    lows = highs = Decimal(0)
     for r in rows:
         try:
-            lows += parse(r.concentration).low
+            q = parse(r.concentration)
         except QuantityError:
-            pass
+            continue
+        lows += q.low
+        highs += q.high
     if lows > 100:
         warnings.append(f"The lower bounds add up to {pct(lows)}%, which is more than 100%. Check the sheet with the supplier.")
+    elif highs < 100:
+        # A model spotted this first: a sheet only names some ingredients, so a listed substance could sit in the
+        # undisclosed part. It doesn't change what section 3 shows, so it is a warning, not a verdict.
+        warnings.append(f"The named ingredients add up to {pct(lows)}% to {pct(highs)}%, so at least {pct(100 - highs)}% "
+                        "of the product is not named in section 3. The verdict covers only what the sheet discloses.")
     statuses = {r.status for r in results}
     verdict = "above" if "above" in statuses else "cant_tell" if "cant_tell" in statuses else "below"
-    return Verdict(verdict, results, warnings)
+    return Verdict(verdict, results, warnings, (pct(lows), pct(highs)) if rows else None)
