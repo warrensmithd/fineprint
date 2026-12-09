@@ -11,7 +11,7 @@ Everything here is synthetic. Suppliers and products are invented; the reporting
 - [x] Ten synthetic sheets, as text and PDF, each with one planted trap (`sheets/spec.yaml`, `sheets/truth.yaml`)
 - [x] Code: CAS check digits, concentration parsing (operators, ranges, ppm, decimal commas), threshold verdicts
 - [x] Model extraction and the extraction gate, with one repair (`fineprint/extract.py`, `fineprint/xgate.py`)
-- [ ] Answer gate
+- [x] Answer gate and the full pipeline (`fineprint/agate.py`, `fineprint/pipeline.py`)
 - [ ] Benchmark
 - [ ] Browser demo
 
