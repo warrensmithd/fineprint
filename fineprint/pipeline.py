@@ -46,7 +46,6 @@ def question(product: str) -> str:
 
 
 def packet_for(text: str, v: compute.Verdict) -> dict:
-    printed = {}
     decisive = []
     for r in v.rows:
         if r.status == "not_listed":
@@ -54,7 +53,8 @@ def packet_for(text: str, v: compute.Verdict) -> dict:
         decisive.append({"name": r.name, "cas": r.cas, "printed": r.concentration, "interval": r.interval,
                          "threshold_pct": r.threshold, "status": r.status, "reason": r.reason})
     return {"product": product_name(text), "list": LIST_NAME, "verdict": v.verdict, "decisive": decisive,
-            "not_listed": [r.name for r in v.rows if r.status == "not_listed"], "warnings": v.warnings}
+            "not_listed": [{"name": r.name, "cas": r.cas, "printed": r.concentration}
+                           for r in v.rows if r.status == "not_listed"], "warnings": v.warnings}
 
 
 def render_facts(p: dict) -> str:

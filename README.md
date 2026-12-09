@@ -12,7 +12,7 @@ Everything here is synthetic. Suppliers and products are invented; the reporting
 - [x] Code: CAS check digits, concentration parsing (operators, ranges, ppm, decimal commas), threshold verdicts
 - [x] Model extraction and the extraction gate, with one repair (`fineprint/extract.py`, `fineprint/xgate.py`)
 - [x] Answer gate and the full pipeline (`fineprint/agate.py`, `fineprint/pipeline.py`)
-- [ ] Benchmark
+- [x] Benchmark runner (`bench/`); real-model results pending
 - [ ] Browser demo
 
 ## Run
@@ -22,6 +22,27 @@ pip install -e ".[pdf,dev]"
 python sheets/build.py
 pytest
 ```
+
+## Benchmark with a real model
+
+Create the key in the Claude Console, then run these one at a time:
+
+```
+cp .env.example .env
+open -e .env
+```
+
+Paste the key after `ANTHROPIC_API_KEY=`, save, then:
+
+```
+set -a && source .env && set +a
+echo $FINEPRINT_PROVIDER
+python bench/run.py --runs 3
+python bench/summarize.py bench/results-2026-12-09.json
+```
+
+The `echo` must print `anthropic`. If the first line of the run says WARNING, stop: it is on the mock.
+`python bench/rescore.py <results file>` re-grades recorded drafts with the current gates, with no model calls.
 
 ## The sheets
 
