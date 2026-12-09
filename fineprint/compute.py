@@ -84,8 +84,12 @@ def judge_row(r: Row) -> RowResult:
     return RowResult(**base, status=s, reason=why, listed_as=lst.name, threshold=pct(lst.threshold), interval=iv)
 
 
-def judge(rows: list[Row]) -> Verdict:
+def judge(rows: list[Row], unresolved: list[str] | None = None) -> Verdict:
+    """`unresolved` lists what extraction could not get right; each one makes the verdict can't tell."""
     results = [judge_row(r) for r in rows]
+    for u in unresolved or []:
+        results.append(RowResult(name="(not extracted)", cas="", concentration="", status="cant_tell",
+                                 reason=f"Not extracted reliably, so it can't be checked: {u}"))
     warnings = []
     lows = Decimal(0)
     for r in rows:
