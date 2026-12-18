@@ -62,3 +62,7 @@ The `echo` must print `anthropic`. If the first line of the run says WARNING, st
 | FP-08 | Identity withheld | Can't tell |
 | FP-09 | Row after a page break | Above |
 | FP-10 | Name and CAS disagree | Can't tell |
+
+## License
+
+MIT. See [LICENSE](LICENSE).
